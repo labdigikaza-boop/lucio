@@ -58,8 +58,8 @@ Les fichiers originaux de `dossier du site/` ont été conservés intacts. Les c
 
 ## 6. Sécurité, SEO, GitHub & Vercel
 - **Sécurité** : En-têtes HTTP configurés dans [next.config.ts](file:///c:/Users/FALCON/Documents/LUcio/next.config.ts) et [vercel.json](file:///c:/Users/FALCON/Documents/LUcio/vercel.json) (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`). Validation `zod`, champ honeypot anti-bot (`website`) et rate limiting sur `/api/applications` et `/api/contact`.
-- **SEO** : Balises `hreflang` sur les 7 langues + `x-default`, `sitemap.xml` dynamique, `robots.txt`, `manifest.webmanifest`, JSON-LD (`FinancialService` et `FAQPage`).
-- **GitHub & Vercel** : Dépôt Git initialisé (`main`), workflow CI prêt dans [.github/workflows/ci.yml](file:///c:/Users/FALCON/Documents/LUcio/.github/workflows/ci.yml), configuration Vercel dans [vercel.json](file:///c:/Users/FALCON/Documents/LUcio/vercel.json) et variables documentées dans [.env.example](file:///c:/Users/FALCON/Documents/LUcio/.env.example).
+- **SEO** : Balises `hreflang` sur les 7 langues + `x-default`, `sitemap.xml` dynamique, `robots.txt`, `manifest.webmanifest`, JSON-LD (`FinancialService`).
+- **GitHub & Vercel** : Dépôt Git sur `main` relié au distant `origin` (`https://github.com/labdigikaza-boop/lucio.git`, auteur `labdigikaza@gmail.com`), workflow CI prêt dans [.github/workflows/ci.yml](file:///c:/Users/FALCON/Documents/LUcio/.github/workflows/ci.yml), configuration Vercel dans [vercel.json](file:///c:/Users/FALCON/Documents/LUcio/vercel.json) et variables documentées dans [.env.example](file:///c:/Users/FALCON/Documents/LUcio/.env.example).
 
 ---
 
@@ -67,10 +67,11 @@ Les fichiers originaux de `dossier du site/` ont été conservés intacts. Les c
 - `npm run typecheck` (`tsc --noEmit`) : **Réussi (0 erreur)**
 - `npm run lint` (`next lint`) : **Réussi (aucun warning ni erreur)**
 - `npm test` (`vitest run`) : **3 fichiers / 12 tests réussis** (`security.test.ts`, `finance.test.ts`, `i18n.test.ts`)
-- `npm run build` (`next build`) : **Réussi — 58 pages statiques/SSG générées**
+- `npm run build` (`next build`) : **Réussi — 51 pages statiques/SSG générées**
 - **Vérification serveur HTTP de production (`next start`)** :
   - `/fr`, `/en`, `/es`, `/de`, `/it`, `/pt`, `/nl` : `200 OK`
-  - `/fr/solutions`, `/fr/simulateur`, `/fr/demande`, `/fr/a-propos`, `/fr/contact`, `/fr/legal`, `/sitemap.xml`, `/robots.txt` : `200 OK`
+  - `/fr/solutions`, `/fr/simulateur`, `/fr/demande`, `/fr/a-propos`, `/fr/contact`, `/sitemap.xml`, `/robots.txt` : `200 OK`
+  - `/fr/legal` : `404` (retiré à la demande du porteur de projet)
   - En-têtes vérifiés sur `/fr` : `CSP=true`, `XFO=DENY`, `XCTO=nosniff`, `HSTS=true`
   - `POST /api/applications` : `201 Created` (`ok: true`, référence `LLF-...`, mensualité calculée `344.76`)
   - `POST /api/contact` : `201 Created` (`ok: true`, référence `MSG-...`)
@@ -78,14 +79,13 @@ Les fichiers originaux de `dossier du site/` ont été conservés intacts. Les c
 ---
 
 ## 8. Informations Manquantes / Placeholders à Compléter avant Production
-Les éléments suivants n'étant pas fournis dans le dossier source, ils utilisent des valeurs de prévisualisation clairement signalées :
+Les éléments suivants restent à valider/configurer avant une mise en production définitive :
 1. **Identité juridique & immatriculation** : Raison sociale exacte, forme juridique, numéro RCS / SIREN / SIRET (ou équivalent européen).
 2. **Agrément réglementaire** : Numéro ORIAS / ACPR / licence bancaire ou statut d'intermédiaire en opérations de banque et services de paiement.
-3. **Siège social & coordonnées officielles** : Adresse postale complète, adresse e-mail officielle (`NEXT_PUBLIC_CONTACT_EMAIL`, actuellement `contact@lucioloan-example.invalid`), numéro de téléphone officiel (`NEXT_PUBLIC_CONTACT_PHONE`, actuellement `+33 1 00 00 00 00`).
-4. **Délégué à la Protection des Données (DPO) & revue juridique** : Coordonnées du DPO et validation finale des mentions légales et du texte RGPD par un juriste.
-5. **Connecteurs backend de production** : Base de données chiffrée ou CRM/webhook sécurisé (`APPLICATION_WEBHOOK_URL`, `CONTACT_WEBHOOK_URL`) — actuellement les API valident et renvoient une référence en mode prévisualisation sans stockage externe.
-6. **Grille tarifaire réelle** : Taux annuels indicatifs (`LOAN_PRODUCTS` dans [finance.ts](file:///c:/Users/FALCON/Documents/LUcio/src/lib/finance.ts)), frais de dossier éventuels et assurance emprunteur.
-7. **Nom de domaine & comptes externes** : Nom de domaine final (`NEXT_PUBLIC_SITE_URL`), dépôt distant GitHub (`git remote add origin ...`) et liaison Vercel (`gh` et `vercel` CLI ne sont pas installés sur ce poste).
+3. **Coordonnées complémentaires** : Adresse postale complète et numéro de téléphone officiel (`NEXT_PUBLIC_CONTACT_PHONE`, actuellement `+33 1 00 00 00 00`). L'e-mail renseigné est `labdigikaza@gmail.com`.
+4. **Connecteurs backend de production** : Base de données chiffrée ou CRM/webhook sécurisé (`APPLICATION_WEBHOOK_URL`, `CONTACT_WEBHOOK_URL`) — actuellement les API valident et renvoient une référence en mode prévisualisation sans stockage externe.
+5. **Grille tarifaire réelle** : Taux annuels indicatifs (`LOAN_PRODUCTS` dans [finance.ts](file:///c:/Users/FALCON/Documents/LUcio/src/lib/finance.ts)), frais de dossier éventuels et assurance emprunteur.
+6. **Nom de domaine & liaison Vercel** : Nom de domaine final (`NEXT_PUBLIC_SITE_URL`), liaison du projet Vercel au dépôt GitHub `https://github.com/labdigikaza-boop/lucio.git` (`gh` et `vercel` CLI ne sont pas installés sur ce poste).
 
 ---
 
