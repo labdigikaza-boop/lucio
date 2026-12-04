@@ -1,0 +1,409 @@
+import type { Dictionary } from "../types";
+
+export const pt: Dictionary = {
+  brand: {
+    name: "Lucio Loan Financial",
+    shortTagline: "Financiamento estruturado e assessoria patrimonial",
+    ceoName: "Marcelino Duig",
+    ceoTitle: "Presidente Executivo (CEO)",
+    logoAlt: "Emblema oficial da Lucio Loan Financial",
+    creditWarning:
+      "Um crédito é um compromisso vinculativo e deve ser reembolsado. Verifique a sua capacidade de pagamento antes de assumir o compromisso.",
+  },
+  nav: {
+    home: "Início",
+    solutions: "Soluções",
+    simulator: "Simulador",
+    apply: "Pedir crédito",
+    about: "Sobre nós",
+    contact: "Contacto",
+    languageLabel: "Idioma",
+    ctaApply: "Simular crédito",
+    skipToContent: "Saltar para o conteúdo principal",
+    menuOpen: "Abrir menu",
+    menuClose: "Fechar menu",
+  },
+  seo: {
+    home: {
+      title: "Lucio Loan Financial | Soluções de financiamento transparentes",
+      description:
+        "Simule e solicite financiamento pessoal, habitação ou empresarial com a Lucio Loan Financial, liderada pelo CEO Marcelino Duig.",
+    },
+    solutions: {
+      title: "Soluções de Crédito | Lucio Loan Financial",
+      description:
+        "Conheça crédito individual, crédito habitação, financiamento empresarial, consolidação de créditos e financiamento de equipamentos.",
+    },
+    simulator: {
+      title: "Simulador de Crédito e Amortização | Lucio Loan Financial",
+      description:
+        "Calcule instantaneamente a sua prestação mensal, os juros totais e o plano de amortização completo.",
+    },
+    apply: {
+      title: "Pedido de Financiamento Online | Lucio Loan Financial",
+      description:
+        "Submeta o seu pedido em quatro passos seguros e receba uma pré-análise personalizada.",
+    },
+    about: {
+      title: "Sobre Nós e Direção | Lucio Loan Financial",
+      description:
+        "Conheça Marcelino Duig, CEO da Lucio Loan Financial, e a nossa abordagem de financiamento responsável.",
+    },
+    contact: {
+      title: "Contacto | Lucio Loan Financial",
+      description:
+        "Contacte um consultor da Lucio Loan Financial através do nosso formulário seguro.",
+    },
+  },
+  home: {
+    eyebrow: "A sua solução de crédito",
+    heroTitle: "Soluções de financiamento claras para os seus projetos duradouros.",
+    heroSubtitle:
+      "Particulares, empresários e compradores de imóveis: beneficie de uma análise rigorosa, condições legíveis desde a simulação e acompanhamento dedicado.",
+    heroPrimaryCta: "Iniciar simulação",
+    heroSecondaryCta: "Ver soluções",
+    heroImageAlt:
+      "Consultor financeiro apresentando uma análise de financiamento num portátil a um cliente",
+    trustBadges: [
+      "Taxas transparentes sem custos ocultos",
+      "Análise segura em conformidade com o RGPD",
+      "Acompanhamento em 7 idiomas europeus",
+    ],
+    metrics: [
+      { value: "24 h", label: "Pré-análise indicativa do processo" },
+      { value: "3,10 %", label: "TAEG mínima em processos elegíveis" },
+      { value: "Mais de 30 países", label: "Plataforma nativa multilingue" },
+      { value: "100 %", label: "Plano de amortização acessível" },
+    ],
+    platformEyebrow: "Percurso Digital Integrado",
+    platformTitle: "Compare, simule e prepare o seu pedido com total clareza.",
+    platformDescription:
+      "O nosso portal permite ajustar montante e prazo avaliando a sua capacidade de reembolso antes de qualquer assinatura.",
+    platformBullets: [
+      "Cálculo imediato da prestação mensal e do custo total",
+      "Mapa de amortização mês a mês livremente consultável",
+      "Envio encriptado da sua simulação pré-preenchida num clique",
+    ],
+    platformImageAlt:
+      "Interface de comparação e pedido de crédito apresentada em portátil e smartphone",
+    solutionsEyebrow: "Gama de Financiamentos",
+    solutionsTitle: "Cinco soluções calibradas para o seu horizonte.",
+    solutionsSubtitle:
+      "Cada pedido recebe uma análise personalizada de solvabilidade e apresentação transparente da TAEG.",
+    solutionsViewAll: "Comparar todas as soluções",
+    ceoEyebrow: "Mensagem da Direção",
+    ceoTitle: "«A confiança financeira começa pela clareza de cada compromisso.»",
+    ceoMessage:
+      "Na Lucio Loan Financial rejeitamos cláusulas opacas e promessas irrealistas. A nossa missão é oferecer a famílias e empresas crédito estruturado com avaliação responsável e acompanhamento próximo.",
+    ceoSignatureRole: "Presidente Executivo — Lucio Loan Financial",
+    ceoImageAlt: "Retrato de Marcelino Duig, CEO da Lucio Loan Financial",
+    ceoCta: "Conhecer a nossa governação",
+    testimonialsEyebrow: "Testemunhos",
+    testimonialsTitle: "Confiaram-nos o seu projeto de financiamento.",
+    testimonialsSubtitle:
+      "Experiências de clientes acompanhados em projetos pessoais, imobiliários e empresariais.",
+    pillarsEyebrow: "Compromisso & Segurança",
+    pillarsTitle: "Os padrões que protegem cada processo.",
+    pillars: [
+      {
+        title: "Concessão Responsável",
+        description:
+          "Verificação sistemática da taxa de esforço para preservar o equilíbrio do orçamento familiar.",
+      },
+      {
+        title: "Proteção de Dados",
+        description:
+          "Comunicações cifradas, minimização estrita de dados e total cumprimento do RGPD.",
+      },
+      {
+        title: "Transparência Tarifária",
+        description:
+          "Apresentação clara de capital, taxa nominal, juros acumulados e custo total desde o início.",
+      },
+      {
+        title: "Assessoria Dedicada",
+        description:
+          "Um especialista qualificado acompanha o processo desde a simulação até à libertação dos fundos.",
+      },
+    ],
+    finalCtaTitle: "Pronto para calcular o seu projeto com precisão?",
+    finalCtaSubtitle:
+      "Utilize o simulador interativo ou submeta um pedido preliminar sem compromisso.",
+    finalCtaButton: "Iniciar pedido",
+  },
+  products: {
+    personal: {
+      id: "personal",
+      name: "Crédito Individual",
+      tagline: "Flexibilidade para projetos do dia a dia ou necessidades familiares.",
+      description:
+        "Financie projetos pessoais com prestações mensais fixas e previsíveis.",
+      highlights: [
+        "Montantes de 2.000 € a 75.000 €",
+        "Prazos flexíveis de 12 a 84 meses",
+        "Sem comprovativo de despesa para projetos correntes",
+      ],
+      eligibility:
+        "Residência fiscal comprovada, rendimentos regulares e taxa de esforço equilibrada.",
+    },
+    mortgage: {
+      id: "mortgage",
+      name: "Crédito Habitação",
+      tagline: "Financiamento patrimonial para habitação própria ou investimento.",
+      description:
+        "Estruture a aquisição imobiliária ou transferência com amortização de longo prazo.",
+      highlights: [
+        "Financiamento de 50.000 € a 1.500.000 €",
+        "Prazos de 5 a 25 anos (60 a 300 meses)",
+        "Análise personalizada de entrada inicial e garantias",
+      ],
+      eligibility:
+        "Projeto imobiliário definido, estabilidade profissional e capitais próprios verificados.",
+    },
+    business: {
+      id: "business",
+      name: "Financiamento Empresarial",
+      tagline: "Apoio à expansão, fundo de maneio e crescimento de PME.",
+      description:
+        "Impulsione investimentos produtivos ou tesouraria com reembolso alinhado ao ciclo de negócio.",
+      highlights: [
+        "Linhas de 10.000 € a 500.000 €",
+        "Prazos de 12 a 120 meses",
+        "Análise dedicada de balanços e previsões",
+      ],
+      eligibility:
+        "Empresa constituída com demonstrações financeiras ou plano de negócios estruturado.",
+    },
+    consolidation: {
+      id: "consolidation",
+      name: "Consolidação de Créditos",
+      tagline: "Reúna vários empréstimos numa única prestação mensal clara.",
+      description:
+        "Simplifique a gestão mensal agregando créditos existentes à sua capacidade atual.",
+      highlights: [
+        "Agregação de 5.000 € a 150.000 €",
+        "Reestruturação de 24 a 144 meses",
+        "Um único débito e um único consultor",
+      ],
+      eligibility:
+        "Pelo menos dois compromissos ativos e histórico bancário regular.",
+    },
+    equipment: {
+      id: "equipment",
+      name: "Crédito Equipamento & Mobilidade",
+      tagline: "Veículos, maquinaria profissional e transição energética.",
+      description:
+        "Financie veículos ou equipamentos técnicos com amortização ajustada à vida útil.",
+      highlights: [
+        "Montantes de 3.000 € a 120.000 €",
+        "Prazos de 12 a 84 meses",
+        "Condições otimizadas para equipamentos de baixo carbono",
+      ],
+      eligibility:
+        "Orçamento ou encomenda do bem financiado e comprovativos de rendimento.",
+    },
+  },
+  solutionsPage: {
+    eyebrow: "Catálogo de Financiamento",
+    title: "Soluções adequadas a cada etapa financeira.",
+    subtitle:
+      "Compare as nossas cinco linhas de crédito e inicie uma simulação pré-configurada num clique.",
+    amountLabel: "Montante financiável",
+    durationLabel: "Prazo",
+    aprLabel: "TAEG indicativa",
+    eligibilityLabel: "Critérios",
+    simulateBtn: "Simular crédito",
+    applyBtn: "Pedir",
+    monthsUnit: "meses",
+    comparisonTitle: "Síntese comparativa das condições indicativas",
+    comparisonSubtitle:
+      "As taxas finais dependem do montante, prazo escolhido e análise completa de risco.",
+  },
+  simulator: {
+    eyebrow: "Simulador em Tempo Real",
+    title: "Calcule o seu plano de financiamento.",
+    subtitle:
+      "Ajuste categoria, capital e prazo para visualizar a prestação mensal e o mapa de amortização.",
+    loanTypeLabel: "Categoria de financiamento",
+    amountLabel: "Capital pretendido",
+    durationLabel: "Prazo de reembolso",
+    rateLabel: "Taxa anual indicativa",
+    monthsUnit: "meses",
+    yearsUnit: "anos",
+    monthlyPaymentLabel: "Prestação mensal estimada",
+    totalInterestLabel: "Custo total de juros",
+    totalAmountLabel: "Montante total a reembolsar",
+    indicativeNote:
+      "Simulação meramente indicativa e não contratual, excluindo seguros opcionais ou comissões.",
+    applyWithParams: "Prosseguir com esta simulação",
+    scheduleTitle: "Mapa de amortização previsional",
+    scheduleToggleShow: "Mostrar mapa completo",
+    scheduleToggleHide: "Reduzir aos primeiros 12 meses",
+    colMonth: "Mês",
+    colPayment: "Prestação",
+    colPrincipal: "Capital",
+    colInterest: "Juros",
+    colBalance: "Capital em dívida",
+  },
+  applyPage: {
+    eyebrow: "Instrução de Processo",
+    title: "Pedido de financiamento seguro",
+    subtitle:
+      "Preencha os quatro passos abaixo para receber uma pré-avaliação em 24 horas úteis.",
+    steps: ["Projeto", "Identidade", "Perfil financeiro", "Validação"],
+    previewBanner:
+      "Modo pré-visualização: os dados são validados no servidor, mas não são enviados para um sistema bancário real sem conectores de produção.",
+    fields: {
+      loanType: "Categoria de crédito",
+      amount: "Montante pretendido (€)",
+      months: "Prazo pretendido (meses)",
+      purpose: "Finalidade específica",
+      purposePlaceholder: "Ex.: Eficiência energética, equipamento...",
+      firstName: "Nome próprio",
+      lastName: "Apelido",
+      email: "Endereço de e-mail",
+      phone: "Telefone",
+      country: "País de residência fiscal",
+      employmentStatus: "Situação profissional",
+      monthlyIncome: "Rendimento líquido mensal (€)",
+      monthlyExpenses: "Encargos mensais existentes (€)",
+      consentPrivacy:
+        "Aceito o tratamento dos meus dados para análise do pedido nos termos da política de privacidade.",
+      consentCreditNotice:
+        "Reconheço que um crédito é vinculativo e deve ser reembolsado.",
+    },
+    employmentOptions: {
+      employed: "Trabalhador por conta de outrem / Setor público",
+      self_employed: "Trabalhador independente / Profissional liberal",
+      executive: "Gerente / Administrador",
+      retired: "Reformado",
+      other: "Outra situação",
+    },
+    buttons: {
+      previous: "Passo anterior",
+      next: "Passo seguinte",
+      submit: "Submeter pedido",
+      submitting: "A validar...",
+      newRequest: "Novo pedido",
+    },
+    summaryTitle: "Resumo do pedido",
+    estimatedMonthly: "Prestação indicativa",
+    debtRatioLabel: "Taxa de esforço estimada",
+    successTitle: "O seu pedido foi registado",
+    successSubtitle:
+      "Um consultor da Lucio Loan Financial irá analisar o seu processo e responder brevemente.",
+    referenceLabel: "Referência do processo",
+    errorGeneric:
+      "Ocorreu um erro ao enviar. Verifique os campos e tente novamente.",
+    errorRateLimit:
+      "Demasiadas tentativas recentes. Aguarde um minuto antes de tentar novamente.",
+    errorValidation: "Preencha todos os campos obrigatórios deste passo.",
+  },
+  aboutPage: {
+    eyebrow: "Instituição & Governação",
+    title: "Finanças legíveis, responsáveis e humanas.",
+    subtitle:
+      "A Lucio Loan Financial apoia particulares e empresas em sete idiomas com rigor e transparência.",
+    storyTitle: "A nossa missão de acompanhamento",
+    storyParagraphs: [
+      "Fundada com a convicção de que o acesso ao crédito exige clareza e lealdade contratual, a Lucio Loan Financial estrutura financiamentos compreensíveis desde a simulação até à última prestação.",
+      "Os nossos analistas avaliam cada pedido de acordo com a capacidade real de pagamento, o ativo financiado e a estabilidade do orçamento.",
+    ],
+    leadershipEyebrow: "Direção Executiva",
+    leadershipTitle: "Marcelino Duig — Presidente Executivo (CEO)",
+    leadershipBio: [
+      "À frente da Lucio Loan Financial, Marcelino Duig coordena a estratégia de crédito responsável, conformidade regulatória e plataforma multilingue.",
+      "A sua prioridade é aliar fluidez digital à responsabilidade de uma análise humana transparente.",
+    ],
+    valuesTitle: "Os nossos quatro princípios",
+    values: [
+      {
+        title: "Clareza Contratual",
+        description: "Sem jargão desnecessário: taxa, prazo e custo total apresentados sem ambiguidade.",
+      },
+      {
+        title: "Disciplina de Risco",
+        description: "Proteção contra o sobre-endividamento através de controlo orçamental rigoroso.",
+      },
+      {
+        title: "Segurança Nativa",
+        description: "Arquitetura web reforçada, validação estrita e confidencialidade garantida.",
+      },
+      {
+        title: "Proximidade Multilingue",
+        description: "Interfaces e acompanhamento disponíveis nativamente em 7 idiomas europeus.",
+      },
+    ],
+    languagesTitle: "Plataforma acessível em 7 idiomas",
+    languagesSubtitle:
+      "Alterne o idioma a qualquer momento para simular e preparar o seu processo confortavelmente.",
+  },
+  contactPage: {
+    eyebrow: "Apoio ao Cliente",
+    title: "Fale com um consultor",
+    subtitle:
+      "Dúvidas sobre financiamentos, documentos ou simulação? Envie-nos uma mensagem através do formulário abaixo.",
+    formTitle: "Enviar mensagem segura",
+    fullName: "Nome completo",
+    email: "Endereço de e-mail",
+    subject: "Assunto",
+    message: "Mensagem",
+    consentPrivacy:
+      "Aceito o tratamento dos meus dados para responder ao meu pedido de contacto.",
+    submit: "Enviar mensagem",
+    submitting: "A enviar...",
+    successMessage:
+      "A sua mensagem foi enviada para a Lucio Loan Financial. Referência:",
+    errorMessage:
+      "Não foi possível enviar a mensagem. Verifique os dados ou tente mais tarde.",
+  },
+  testimonials: [
+    {
+      id: "hector",
+      name: "Hector Spent",
+      role: "Artesão reformado e proprietário",
+      loanCategory: "Renovação energética",
+      quote:
+        "Precisava de um financiamento claro para melhorar o isolamento da minha casa. Tudo foi explicado com simplicidade e sem custos ocultos.",
+      image: "/images/client-hector.jpg",
+      alt: "Retrato de Hector Spent, cliente da Lucio Loan Financial",
+    },
+    {
+      id: "manuella",
+      name: "Manuella Bizon",
+      role: "Consultora independente",
+      loanCategory: "Crédito Individual",
+      quote:
+        "O simulador permitiu ajustar o prazo exatamente ao meu orçamento mensal. A equipa analisou o processo com seriedade e rapidez.",
+      image: "/images/client-manuella.jpg",
+      alt: "Retrato de Manuella Bizon, cliente da Lucio Loan Financial",
+    },
+    {
+      id: "philippe",
+      name: "Philippe Nikovic",
+      role: "Gestor e investidor imobiliário",
+      loanCategory: "Crédito Habitação",
+      quote:
+        "Para concluir a minha compra imobiliária com tranquilidade, valorizei a precisão do plano de amortização e o acompanhamento contínuo.",
+      image: "/images/client-philippe.jpg",
+      alt: "Retrato de Philippe Nikovic, cliente da Lucio Loan Financial",
+    },
+    {
+      id: "stanislas",
+      name: "Stanislas Beaudou",
+      role: "Fundador de estúdio criativo",
+      loanCategory: "Financiamento Empresarial",
+      quote:
+        "Como empresário, a rapidez de análise e a clareza das condições oferecidas pela Lucio Loan Financial fizeram toda a diferença.",
+      image: "/images/client-stanislas.jpg",
+      alt: "Retrato de Stanislas Beaudou, cliente da Lucio Loan Financial",
+    },
+  ],
+  footer: {
+    description:
+      "A Lucio Loan Financial concebe soluções de financiamento estruturadas e responsáveis sob a liderança de Marcelino Duig.",
+    navigationTitle: "Navegação",
+    solutionsTitle: "Financiamento",
+    rights: "Lucio Loan Financial. Todos os direitos reservados.",
+  },
+};

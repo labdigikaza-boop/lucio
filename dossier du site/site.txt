@@ -1,0 +1,5 @@
+Marcelino Duig est le pdg de l'entreprise : tu peux ajouter du contenu pro pour le site 
+Les images Accueil sont les images à afficher à l'accueil 
+Les images du dossiers témoignages sont les photos de personnes qui apparaitront dans la session témoignage du site, extrait les noms et ajoute une courte phrase pour encherir le site 
+Les noms des images ici ne doivent pas etre afiché comme nom de l'image sur le site,
+L'image logo du site est le logo à afficher sur le site web , il est aussi le favicons
