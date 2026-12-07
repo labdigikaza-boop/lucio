@@ -19,6 +19,13 @@ export interface TestimonialItem {
   alt: string;
 }
 
+export interface PartnerBankItem {
+  id: string;
+  name: string;
+  image: string;
+  alt: string;
+}
+
 export interface Dictionary {
   brand: {
     name: string;
@@ -76,6 +83,9 @@ export interface Dictionary {
     testimonialsEyebrow: string;
     testimonialsTitle: string;
     testimonialsSubtitle: string;
+    partnersEyebrow: string;
+    partnersTitle: string;
+    partnersSubtitle: string;
     pillarsEyebrow: string;
     pillarsTitle: string;
     pillars: Array<{ title: string; description: string }>;
@@ -126,7 +136,7 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     subtitle: string;
-    steps: [string, string, string, string];
+    steps: [string, string];
     previewBanner: string;
     fields: {
       loanType: string;
@@ -199,6 +209,7 @@ export interface Dictionary {
     errorMessage: string;
   };
   testimonials: TestimonialItem[];
+  partners: PartnerBankItem[];
   footer: {
     description: string;
     navigationTitle: string;

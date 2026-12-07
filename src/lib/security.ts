@@ -7,8 +7,20 @@ export function sanitizeText(value: string): string {
     .trim();
 }
 
+const LOCALE_ENUM = z.enum([
+  "fr",
+  "en",
+  "es",
+  "de",
+  "it",
+  "pt",
+  "nl",
+  "da",
+  "sv",
+]);
+
 export const loanApplicationSchema = z.object({
-  locale: z.enum(["fr", "en", "es", "de", "it", "pt", "nl"]),
+  locale: LOCALE_ENUM,
   loanType: z.enum([
     "personal",
     "mortgage",
@@ -18,7 +30,7 @@ export const loanApplicationSchema = z.object({
   ]),
   amount: z.coerce.number().min(2000).max(1500000),
   months: z.coerce.number().int().min(12).max(300),
-  purpose: z.string().trim().min(3).max(200).transform(sanitizeText),
+  purpose: z.string().trim().max(200).transform(sanitizeText).optional(),
   firstName: z.string().trim().min(2).max(80).transform(sanitizeText),
   lastName: z.string().trim().min(2).max(80).transform(sanitizeText),
   email: z.string().trim().email().max(120),
@@ -29,16 +41,12 @@ export const loanApplicationSchema = z.object({
     .max(30)
     .regex(/^[+\d\s().-]+$/)
     .transform(sanitizeText),
-  country: z.string().trim().min(2).max(80).transform(sanitizeText),
-  employmentStatus: z.enum([
-    "employed",
-    "self_employed",
-    "executive",
-    "retired",
-    "other",
-  ]),
+  country: z.string().trim().max(80).transform(sanitizeText).optional(),
+  employmentStatus: z
+    .enum(["employed", "self_employed", "executive", "retired", "other"])
+    .optional(),
   monthlyIncome: z.coerce.number().min(500).max(500000),
-  monthlyExpenses: z.coerce.number().min(0).max(500000),
+  monthlyExpenses: z.coerce.number().min(0).max(500000).optional(),
   consentPrivacy: z.literal(true),
   consentCreditNotice: z.literal(true),
   website: z.string().max(0).optional(), // honeypot
@@ -47,7 +55,7 @@ export const loanApplicationSchema = z.object({
 export type LoanApplicationInput = z.infer<typeof loanApplicationSchema>;
 
 export const contactMessageSchema = z.object({
-  locale: z.enum(["fr", "en", "es", "de", "it", "pt", "nl"]),
+  locale: LOCALE_ENUM,
   fullName: z.string().trim().min(2).max(100).transform(sanitizeText),
   email: z.string().trim().email().max(120),
   subject: z.string().trim().min(3).max(150).transform(sanitizeText),

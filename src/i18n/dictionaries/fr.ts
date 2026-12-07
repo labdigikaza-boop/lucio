@@ -102,6 +102,10 @@ export const fr: Dictionary = {
     testimonialsTitle: "Ils nous ont confié leur projet de financement.",
     testimonialsSubtitle:
       "Témoignages de clients accompagnés dans leurs projets personnels, immobiliers et professionnels.",
+    partnersEyebrow: "Réseau Bancaire",
+    partnersTitle: "Nos banques partenaires",
+    partnersSubtitle:
+      "Nous collaborons avec des institutions bancaires européennes de premier plan pour sécuriser et fluidifier vos financements.",
     pillarsEyebrow: "Engagement & Sécurité",
     pillarsTitle: "Les standards qui encadrent chaque dossier.",
     pillars: [
@@ -249,8 +253,8 @@ export const fr: Dictionary = {
     eyebrow: "Instruction de Dossier",
     title: "Demande de financement sécurisée",
     subtitle:
-      "Renseignez les quatre étapes ci-dessous pour recevoir une pré-étude personnalisée sous 24 heures ouvrées.",
-    steps: ["Projet", "Identité", "Profil financier", "Validation"],
+      "Renseignez les deux étapes ci-dessous pour recevoir une pré-étude personnalisée sous 24 heures ouvrées.",
+    steps: ["Projet & Coordonnées", "Validation"],
     previewBanner:
       "Mode prévisualisation : les données soumises sont validées côté serveur mais ne sont pas transmises à un système bancaire réel en l'absence de connecteur de production configuré.",
     fields: {
@@ -334,7 +338,7 @@ export const fr: Dictionary = {
         description: "Documentation et interfaces disponibles nativement en 7 langues européennes.",
       },
     ],
-    languagesTitle: "Une plateforme accessible en 7 langues",
+    languagesTitle: "Une plateforme Accessible à tous",
     languagesSubtitle:
       "Sélectionnez à tout moment votre langue de travail pour simuler et constituer votre dossier dans des conditions optimales.",
   },
@@ -397,6 +401,38 @@ export const fr: Dictionary = {
         "En tant que chef d'entreprise, la rapidité d'instruction et la clarté des conditions proposées par Lucio Loan Financial ont fait toute la différence.",
       image: "/images/client-stanislas.jpg",
       alt: "Portrait de Stanislas Beaudou, client de Lucio Loan Financial",
+    },
+  ],
+  partners: [
+    {
+      id: "bce",
+      name: "Banque Centrale Européenne",
+      image: "/images/partners/partner-bce.png",
+      alt: "Logo institutionnel de la Banque Centrale Européenne",
+    },
+    {
+      id: "bnp-paribas",
+      name: "BNP Paribas",
+      image: "/images/partners/partner-bnp-paribas.png",
+      alt: "Logo de la banque partenaire BNP Paribas",
+    },
+    {
+      id: "danske-bank",
+      name: "Danske Bank",
+      image: "/images/partners/partner-danske-bank.png",
+      alt: "Logo de la banque partenaire Danske Bank",
+    },
+    {
+      id: "deutsche-bank",
+      name: "Deutsche Bank",
+      image: "/images/partners/partner-deutsche-bank.png",
+      alt: "Logo de la banque partenaire Deutsche Bank",
+    },
+    {
+      id: "swedbank",
+      name: "Swedbank",
+      image: "/images/partners/partner-swedbank.png",
+      alt: "Logo de la banque partenaire Swedbank",
     },
   ],
   footer: {

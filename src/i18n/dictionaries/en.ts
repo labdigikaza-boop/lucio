@@ -102,6 +102,10 @@ export const en: Dictionary = {
     testimonialsTitle: "They trusted us with their financing project.",
     testimonialsSubtitle:
       "Feedback from clients supported across personal, real estate, and business initiatives.",
+    partnersEyebrow: "Banking Network",
+    partnersTitle: "Our partner banks",
+    partnersSubtitle:
+      "We collaborate with leading European banking institutions to secure and streamline your financing.",
     pillarsEyebrow: "Standards & Security",
     pillarsTitle: "The principles governing every application.",
     pillars: [
@@ -249,8 +253,8 @@ export const en: Dictionary = {
     eyebrow: "Application Intake",
     title: "Secure financing application",
     subtitle:
-      "Complete the four steps below to receive a personalized preliminary assessment within 24 business hours.",
-    steps: ["Project", "Identity", "Financial Profile", "Review"],
+      "Complete the two steps below to receive a personalized preliminary assessment within 24 business hours.",
+    steps: ["Project & Details", "Validation"],
     previewBanner:
       "Preview mode: submitted data is strictly validated server-side but is not forwarded to a live banking core until production connectors are configured.",
     fields: {
@@ -334,7 +338,7 @@ export const en: Dictionary = {
         description: "Interfaces and guidance natively available in 7 European languages.",
       },
     ],
-    languagesTitle: "Accessible across 7 languages",
+    languagesTitle: "A platform accessible to all",
     languagesSubtitle:
       "Switch your working language at any time to simulate and prepare your application comfortably.",
   },
@@ -397,6 +401,38 @@ export const en: Dictionary = {
         "As a business owner, the speed of review and clarity of terms offered by Lucio Loan Financial made all the difference.",
       image: "/images/client-stanislas.jpg",
       alt: "Portrait of Stanislas Beaudou, Lucio Loan Financial client",
+    },
+  ],
+  partners: [
+    {
+      id: "bce",
+      name: "European Central Bank",
+      image: "/images/partners/partner-bce.png",
+      alt: "European Central Bank institutional emblem",
+    },
+    {
+      id: "bnp-paribas",
+      name: "BNP Paribas",
+      image: "/images/partners/partner-bnp-paribas.png",
+      alt: "BNP Paribas partner bank logo",
+    },
+    {
+      id: "danske-bank",
+      name: "Danske Bank",
+      image: "/images/partners/partner-danske-bank.png",
+      alt: "Danske Bank partner bank logo",
+    },
+    {
+      id: "deutsche-bank",
+      name: "Deutsche Bank",
+      image: "/images/partners/partner-deutsche-bank.png",
+      alt: "Deutsche Bank partner bank logo",
+    },
+    {
+      id: "swedbank",
+      name: "Swedbank",
+      image: "/images/partners/partner-swedbank.png",
+      alt: "Swedbank partner bank logo",
     },
   ],
   footer: {

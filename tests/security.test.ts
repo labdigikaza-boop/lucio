@@ -18,21 +18,17 @@ describe("Security validation & rate limiting", () => {
     );
   });
 
-  it("accepts a valid loan application payload", () => {
+  it("accepts a streamlined 2-step loan application payload", () => {
     const result = loanApplicationSchema.safeParse({
-      locale: "fr",
+      locale: "da",
       loanType: "personal",
       amount: 15000,
       months: 48,
-      purpose: "Rénovation toiture",
       firstName: "Claire",
       lastName: "Martin",
       email: "claire.martin@example.org",
       phone: "+33 6 12 34 56 78",
-      country: "France",
-      employmentStatus: "employed",
       monthlyIncome: 3400,
-      monthlyExpenses: 900,
       consentPrivacy: true,
       consentCreditNotice: true,
       website: "",

@@ -1,7 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CheckCircle2, AlertTriangle, ShieldCheck, ArrowRight, ArrowLeft } from "lucide-react";
+import {
+  CheckCircle2,
+  AlertTriangle,
+  ShieldCheck,
+  ArrowRight,
+  ArrowLeft,
+} from "lucide-react";
 import {
   LOAN_PRODUCTS,
   calculateMonthlyPayment,
@@ -18,13 +24,6 @@ interface LoanApplicationFormProps {
   initialAmount?: number;
   initialMonths?: number;
 }
-
-type EmploymentStatus =
-  | "employed"
-  | "self_employed"
-  | "executive"
-  | "retired"
-  | "other";
 
 export function LoanApplicationForm({
   locale,
@@ -43,16 +42,11 @@ export function LoanApplicationForm({
   const [months, setMonths] = useState<number>(
     initialMonths ?? defaultSpec.defaultMonths,
   );
-  const [purpose, setPurpose] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [country, setCountry] = useState("France");
-  const [employmentStatus, setEmploymentStatus] =
-    useState<EmploymentStatus>("employed");
   const [monthlyIncome, setMonthlyIncome] = useState<number>(3200);
-  const [monthlyExpenses, setMonthlyExpenses] = useState<number>(850);
   const [consentPrivacy, setConsentPrivacy] = useState(false);
   const [consentCreditNotice, setConsentCreditNotice] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
@@ -70,42 +64,31 @@ export function LoanApplicationForm({
 
   const debtRatio = useMemo(() => {
     if (monthlyIncome <= 0) return 0;
-    return Math.min(
-      100,
-      Math.round(((monthlyExpenses + estimatedMonthly) / monthlyIncome) * 100),
-    );
-  }, [monthlyIncome, monthlyExpenses, estimatedMonthly]);
+    return Math.min(100, Math.round((estimatedMonthly / monthlyIncome) * 100));
+  }, [monthlyIncome, estimatedMonthly]);
 
-  const validateCurrentStep = (): boolean => {
+  const validateFirstStep = (): boolean => {
     setErrorMsg(null);
-    if (step === 0) {
-      if (amount < 2000 || amount > 1500000 || months < 12 || months > 300 || purpose.trim().length < 3) {
-        setErrorMsg(dict.applyPage.errorValidation);
-        return false;
-      }
-    } else if (step === 1) {
-      if (
-        firstName.trim().length < 2 ||
-        lastName.trim().length < 2 ||
-        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
-        phone.trim().length < 6 ||
-        country.trim().length < 2
-      ) {
-        setErrorMsg(dict.applyPage.errorValidation);
-        return false;
-      }
-    } else if (step === 2) {
-      if (monthlyIncome < 500 || monthlyExpenses < 0) {
-        setErrorMsg(dict.applyPage.errorValidation);
-        return false;
-      }
+    if (
+      amount < 2000 ||
+      amount > 1500000 ||
+      months < 12 ||
+      months > 300 ||
+      firstName.trim().length < 2 ||
+      lastName.trim().length < 2 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+      phone.trim().length < 6 ||
+      monthlyIncome < 500
+    ) {
+      setErrorMsg(dict.applyPage.errorValidation);
+      return false;
     }
     return true;
   };
 
   const handleNext = () => {
-    if (validateCurrentStep()) {
-      setStep((prev) => Math.min(3, prev + 1));
+    if (validateFirstStep()) {
+      setStep(1);
     }
   };
 
@@ -128,15 +111,11 @@ export function LoanApplicationForm({
           loanType,
           amount,
           months,
-          purpose,
           firstName,
           lastName,
           email,
           phone,
-          country,
-          employmentStatus,
           monthlyIncome,
-          monthlyExpenses,
           consentPrivacy,
           consentCreditNotice,
           website,
@@ -206,18 +185,21 @@ export function LoanApplicationForm({
   return (
     <div className="space-y-6">
       <div className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50/80 px-4 py-3 text-xs leading-relaxed text-amber-950">
-        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+        <AlertTriangle
+          className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
+          aria-hidden="true"
+        />
         <p>{dict.applyPage.previewBanner}</p>
       </div>
 
-      <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <ol className="grid grid-cols-2 gap-3">
         {dict.applyPage.steps.map((label, idx) => {
           const active = idx === step;
           const completed = idx < step;
           return (
             <li
               key={label}
-              className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold ${
+              className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-semibold sm:text-sm ${
                 active
                   ? "border-navy-900 bg-navy-900 text-white"
                   : completed
@@ -255,28 +237,28 @@ export function LoanApplicationForm({
 
           {step === 0 && (
             <div className="space-y-5">
-              <div>
-                <label
-                  htmlFor="app-loanType"
-                  className="block text-sm font-semibold text-navy-900"
-                >
-                  {dict.applyPage.fields.loanType}
-                </label>
-                <select
-                  id="app-loanType"
-                  value={loanType}
-                  onChange={(e) => setLoanType(e.target.value as LoanTypeId)}
-                  className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
-                >
-                  {(Object.keys(LOAN_PRODUCTS) as LoanTypeId[]).map((id) => (
-                    <option key={id} value={id}>
-                      {dict.products[id].name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <div className="grid gap-5 sm:grid-cols-3">
+                <div>
+                  <label
+                    htmlFor="app-loanType"
+                    className="block text-sm font-semibold text-navy-900"
+                  >
+                    {dict.applyPage.fields.loanType}
+                  </label>
+                  <select
+                    id="app-loanType"
+                    value={loanType}
+                    onChange={(e) => setLoanType(e.target.value as LoanTypeId)}
+                    className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                  >
+                    {(Object.keys(LOAN_PRODUCTS) as LoanTypeId[]).map((id) => (
+                      <option key={id} value={id}>
+                        {dict.products[id].name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="app-amount"
@@ -292,9 +274,10 @@ export function LoanApplicationForm({
                     step={500}
                     value={amount}
                     onChange={(e) => setAmount(Number(e.target.value))}
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 font-mono text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
                   />
                 </div>
+
                 <div>
                   <label
                     htmlFor="app-months"
@@ -310,33 +293,11 @@ export function LoanApplicationForm({
                     step={6}
                     value={months}
                     onChange={(e) => setMonths(Number(e.target.value))}
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 font-mono text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div>
-                <label
-                  htmlFor="app-purpose"
-                  className="block text-sm font-semibold text-navy-900"
-                >
-                  {dict.applyPage.fields.purpose}
-                </label>
-                <input
-                  id="app-purpose"
-                  type="text"
-                  maxLength={200}
-                  placeholder={dict.applyPage.fields.purposePlaceholder}
-                  value={purpose}
-                  onChange={(e) => setPurpose(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
-                />
-              </div>
-            </div>
-          )}
-
-          {step === 1 && (
-            <div className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
@@ -354,6 +315,7 @@ export function LoanApplicationForm({
                     className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
                   />
                 </div>
+
                 <div>
                   <label
                     htmlFor="app-lastName"
@@ -372,7 +334,7 @@ export function LoanApplicationForm({
                 </div>
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid gap-5 sm:grid-cols-3">
                 <div>
                   <label
                     htmlFor="app-email"
@@ -386,9 +348,10 @@ export function LoanApplicationForm({
                     maxLength={120}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
                   />
                 </div>
+
                 <div>
                   <label
                     htmlFor="app-phone"
@@ -402,60 +365,10 @@ export function LoanApplicationForm({
                     maxLength={30}
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
                   />
                 </div>
-              </div>
 
-              <div>
-                <label
-                  htmlFor="app-country"
-                  className="block text-sm font-semibold text-navy-900"
-                >
-                  {dict.applyPage.fields.country}
-                </label>
-                <input
-                  id="app-country"
-                  type="text"
-                  maxLength={80}
-                  value={country}
-                  onChange={(e) => setCountry(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
-                />
-              </div>
-            </div>
-          )}
-
-          {step === 2 && (
-            <div className="space-y-5">
-              <div>
-                <label
-                  htmlFor="app-employment"
-                  className="block text-sm font-semibold text-navy-900"
-                >
-                  {dict.applyPage.fields.employmentStatus}
-                </label>
-                <select
-                  id="app-employment"
-                  value={employmentStatus}
-                  onChange={(e) =>
-                    setEmploymentStatus(e.target.value as EmploymentStatus)
-                  }
-                  className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
-                >
-                  {(
-                    Object.keys(
-                      dict.applyPage.employmentOptions,
-                    ) as EmploymentStatus[]
-                  ).map((key) => (
-                    <option key={key} value={key}>
-                      {dict.applyPage.employmentOptions[key]}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="app-income"
@@ -470,42 +383,25 @@ export function LoanApplicationForm({
                     max={500000}
                     value={monthlyIncome}
                     onChange={(e) => setMonthlyIncome(Number(e.target.value))}
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 font-mono text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="app-expenses"
-                    className="block text-sm font-semibold text-navy-900"
-                  >
-                    {dict.applyPage.fields.monthlyExpenses}
-                  </label>
-                  <input
-                    id="app-expenses"
-                    type="number"
-                    min={0}
-                    max={500000}
-                    value={monthlyExpenses}
-                    onChange={(e) => setMonthlyExpenses(Number(e.target.value))}
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 font-mono text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
                   />
                 </div>
               </div>
             </div>
           )}
 
-          {step === 3 && (
+          {step === 1 && (
             <div className="space-y-5">
-              <div className="rounded-xl border border-slate-200 bg-ivory-50 p-4 text-sm">
+              <div className="rounded-xl border border-slate-200 bg-ivory-50 p-5 text-sm">
                 <p className="font-semibold text-navy-900">
                   {firstName} {lastName} — {email}
                 </p>
-                <p className="mt-1 text-slate-600">
+                <p className="mt-1 text-slate-600">{phone}</p>
+                <p className="mt-2 font-medium text-navy-800">
                   {dict.products[loanType].name} ·{" "}
                   {formatCurrency(amount, locale)} · {months}{" "}
                   {dict.simulator.monthsUnit}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">{purpose}</p>
               </div>
 
               <label className="flex items-start gap-3 text-sm text-slate-700">
@@ -545,7 +441,7 @@ export function LoanApplicationForm({
                 type="button"
                 onClick={() => {
                   setErrorMsg(null);
-                  setStep((prev) => Math.max(0, prev - 1));
+                  setStep(0);
                 }}
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-navy-900 hover:bg-ivory-100"
               >
@@ -556,7 +452,7 @@ export function LoanApplicationForm({
               <span />
             )}
 
-            {step < 3 ? (
+            {step === 0 ? (
               <button
                 type="button"
                 onClick={handleNext}

@@ -188,6 +188,8 @@ const INTL_LOCALE_MAP: Record<string, string> = {
   it: "it-IT",
   pt: "pt-PT",
   nl: "nl-NL",
+  da: "da-DK",
+  sv: "sv-SE",
 };
 
 export function formatCurrency(amount: number, locale: string): string {

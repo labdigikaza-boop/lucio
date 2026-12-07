@@ -7,6 +7,8 @@ import { de } from "./dictionaries/de";
 import { it } from "./dictionaries/it";
 import { pt } from "./dictionaries/pt";
 import { nl } from "./dictionaries/nl";
+import { da } from "./dictionaries/da";
+import { sv } from "./dictionaries/sv";
 
 export const DICTIONARIES: Record<Locale, Dictionary> = {
   fr,
@@ -16,6 +18,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
   it,
   pt,
   nl,
+  da,
+  sv,
 };
 
 export function getDictionary(locale: string): Dictionary {

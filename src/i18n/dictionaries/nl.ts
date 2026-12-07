@@ -102,6 +102,10 @@ export const nl: Dictionary = {
     testimonialsTitle: "Zij vertrouwden ons hun financieringsproject toe.",
     testimonialsSubtitle:
       "Ervaringen van klanten bij persoonlijke, vastgoed- en zakelijke trajecten.",
+    partnersEyebrow: "Banknetwerk",
+    partnersTitle: "Onze partnerbanken",
+    partnersSubtitle:
+      "Wij werken samen met toonaangevende Europese bankinstellingen om uw financiering veilig en vlot te laten verlopen.",
     pillarsEyebrow: "Standaarden & Beveiliging",
     pillarsTitle: "De principes achter elk dossier.",
     pillars: [
@@ -249,8 +253,8 @@ export const nl: Dictionary = {
     eyebrow: "Aanvraagindiening",
     title: "Veilige financieringsaanvraag",
     subtitle:
-      "Doorloop de vier stappen hieronder voor een persoonlijke voorbeoordeling binnen 24 werkuren.",
-    steps: ["Project", "Identiteit", "Financieel profiel", "Bevestiging"],
+      "Doorloop de twee stappen hieronder voor een persoonlijke voorbeoordeling binnen 24 werkuren.",
+    steps: ["Project & Gegevens", "Bevestiging"],
     previewBanner:
       "Voorbeeldmodus: ingevoerde gegevens worden server-side gevalideerd, maar zonder productieconnectoren niet naar een live banksysteem verzonden.",
     fields: {
@@ -334,7 +338,7 @@ export const nl: Dictionary = {
         description: "Interfaces en begeleiding standaard beschikbaar in 7 Europese talen.",
       },
     ],
-    languagesTitle: "Toegankelijk in 7 talen",
+    languagesTitle: "Een platform toegankelijk voor iedereen",
     languagesSubtitle:
       "Wissel op elk moment van taal om uw aanvraag comfortabel voor te bereiden.",
   },
@@ -397,6 +401,38 @@ export const nl: Dictionary = {
         "Als ondernemer maakten de snelle beoordeling en heldere voorwaarden van Lucio Loan Financial het verschil.",
       image: "/images/client-stanislas.jpg",
       alt: "Portret van Stanislas Beaudou, klant bij Lucio Loan Financial",
+    },
+  ],
+  partners: [
+    {
+      id: "bce",
+      name: "Europese Centrale Bank",
+      image: "/images/partners/partner-bce.png",
+      alt: "Institutioneel embleem van de Europese Centrale Bank",
+    },
+    {
+      id: "bnp-paribas",
+      name: "BNP Paribas",
+      image: "/images/partners/partner-bnp-paribas.png",
+      alt: "Logo van partnerbank BNP Paribas",
+    },
+    {
+      id: "danske-bank",
+      name: "Danske Bank",
+      image: "/images/partners/partner-danske-bank.png",
+      alt: "Logo van partnerbank Danske Bank",
+    },
+    {
+      id: "deutsche-bank",
+      name: "Deutsche Bank",
+      image: "/images/partners/partner-deutsche-bank.png",
+      alt: "Logo van partnerbank Deutsche Bank",
+    },
+    {
+      id: "swedbank",
+      name: "Swedbank",
+      image: "/images/partners/partner-swedbank.png",
+      alt: "Logo van partnerbank Swedbank",
     },
   ],
   footer: {

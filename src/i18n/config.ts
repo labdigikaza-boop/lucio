@@ -1,4 +1,14 @@
-export const LOCALES = ["fr", "en", "es", "de", "it", "pt", "nl"] as const;
+export const LOCALES = [
+  "fr",
+  "en",
+  "es",
+  "de",
+  "it",
+  "pt",
+  "nl",
+  "da",
+  "sv",
+] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
@@ -19,6 +29,8 @@ export const LOCALE_METADATA: Record<Locale, LocaleMeta> = {
   it: { code: "it", label: "IT", nativeName: "Italiano", hreflang: "it" },
   pt: { code: "pt", label: "PT", nativeName: "Português", hreflang: "pt" },
   nl: { code: "nl", label: "NL", nativeName: "Nederlands", hreflang: "nl" },
+  da: { code: "da", label: "DA", nativeName: "Dansk", hreflang: "da" },
+  sv: { code: "sv", label: "SV", nativeName: "Svenska", hreflang: "sv" },
 };
 
 export function isValidLocale(value: string): value is Locale {

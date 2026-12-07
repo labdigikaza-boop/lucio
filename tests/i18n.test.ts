@@ -27,15 +27,30 @@ const FORBIDDEN_RAW_FILENAMES = [
   "Témoignage _Manuella BIZON",
   "Témoignage _philippe Nikovic",
   "Témoignage _Stanilas BEAUDOU",
+  "Banque partenaire",
+  "BNP PARIBAS.jpg",
+  "DANSKE BANK.jpg",
+  "DEUTSCHE BANK.jpg",
+  "C:\\Users",
 ];
 
-describe("Multilingual dictionaries (7 languages)", () => {
-  it("supports French plus six additional languages", () => {
-    expect(LOCALES).toEqual(["fr", "en", "es", "de", "it", "pt", "nl"]);
-    expect(LOCALES).toHaveLength(7);
+describe("Multilingual dictionaries (9 languages)", () => {
+  it("supports French plus eight additional languages including Danish and Swedish", () => {
+    expect(LOCALES).toEqual([
+      "fr",
+      "en",
+      "es",
+      "de",
+      "it",
+      "pt",
+      "nl",
+      "da",
+      "sv",
+    ]);
+    expect(LOCALES).toHaveLength(9);
   });
 
-  it("contains matching non-empty keys across all 7 dictionaries", () => {
+  it("contains matching non-empty keys across all 9 dictionaries", () => {
     const frLeaves = collectStringLeaves(DICTIONARIES.fr);
     const frKeys = frLeaves.map(([k]) => k);
 
@@ -50,16 +65,18 @@ describe("Multilingual dictionaries (7 languages)", () => {
     }
   });
 
-  it("includes Marcelino Duig and the 4 named testimonials without raw filenames", () => {
+  it("includes Marcelino Duig, 4 testimonials, 5 partner banks, and 2-step form without raw filenames", () => {
     for (const locale of LOCALES) {
       const dict = DICTIONARIES[locale];
       expect(dict.brand.ceoName).toBe("Marcelino Duig");
+      expect(dict.applyPage.steps).toHaveLength(2);
       expect(dict.testimonials.map((t) => t.name)).toEqual([
         "Hector Spent",
         "Manuella Bizon",
         "Philippe Nikovic",
         "Stanislas Beaudou",
       ]);
+      expect(dict.partners).toHaveLength(5);
 
       const allText = collectStringLeaves(dict)
         .map(([, v]) => v)

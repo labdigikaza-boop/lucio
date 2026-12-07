@@ -11,7 +11,13 @@ import {
   Landmark,
   Users,
 } from "lucide-react";
-import { getDictionary, isValidLocale, DEFAULT_LOCALE, type Locale } from "@/i18n";
+import {
+  getDictionary,
+  isValidLocale,
+  DEFAULT_LOCALE,
+  LOCALES,
+  type Locale,
+} from "@/i18n";
 import { buildPageMetadata, getBaseUrl } from "@/lib/seo";
 import { LOAN_PRODUCTS, formatCurrency, type LoanTypeId } from "@/lib/finance";
 
@@ -65,7 +71,7 @@ export default async function HomePage({
       name: dict.brand.ceoName,
       jobTitle: dict.brand.ceoTitle,
     },
-    availableLanguage: ["fr", "en", "es", "de", "it", "pt", "nl"],
+    availableLanguage: [...LOCALES],
   };
 
   return (
@@ -284,48 +290,32 @@ export default async function HomePage({
 
       {/* CEO Message — Marcelino Duig */}
       <section className="bg-navy-900 py-16 text-white lg:py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-sm overflow-hidden rounded-2xl border border-gold-400/30 bg-navy-950 shadow-2xl">
-              <div className="relative aspect-[4/3] w-full">
-                <Image
-                  src="/images/ceo-marcelino-duig.jpg"
-                  alt={dict.home.ceoImageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 400px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="border-t border-white/10 px-5 py-4">
-                <p className="font-serif text-lg font-bold text-white">
-                  {dict.brand.ceoName}
-                </p>
-                <p className="text-xs font-medium text-gold-400">
-                  {dict.home.ceoSignatureRole}
-                </p>
-              </div>
-            </div>
+        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">
+            {dict.home.ceoEyebrow}
+          </p>
+          <h2 className="mt-3 font-serif text-2xl font-bold leading-snug text-white sm:text-4xl">
+            {dict.home.ceoTitle}
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
+            {dict.home.ceoMessage}
+          </p>
+          <div className="mt-6">
+            <p className="font-serif text-lg font-bold text-white">
+              {dict.brand.ceoName}
+            </p>
+            <p className="text-xs font-medium text-gold-400">
+              {dict.home.ceoSignatureRole}
+            </p>
           </div>
-
-          <div className="lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">
-              {dict.home.ceoEyebrow}
-            </p>
-            <h2 className="mt-3 font-serif text-2xl font-bold leading-snug text-white sm:text-4xl">
-              {dict.home.ceoTitle}
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-slate-300">
-              {dict.home.ceoMessage}
-            </p>
-            <div className="mt-8">
-              <Link
-                href={`/${locale}/a-propos`}
-                className="inline-flex items-center gap-2 rounded-xl border border-gold-400/40 bg-gold-500/10 px-5 py-3 text-sm font-semibold text-gold-400 transition hover:bg-gold-500/20"
-              >
-                <span>{dict.home.ceoCta}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
+          <div className="mt-8">
+            <Link
+              href={`/${locale}/a-propos`}
+              className="inline-flex items-center gap-2 rounded-xl border border-gold-400/40 bg-gold-500/10 px-5 py-3 text-sm font-semibold text-gold-400 transition hover:bg-gold-500/20"
+            >
+              <span>{dict.home.ceoCta}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
@@ -385,6 +375,45 @@ export default async function HomePage({
                   {item.loanCategory}
                 </p>
               </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Partner Banks */}
+      <section className="border-t border-slate-200 bg-ivory-50 py-14 lg:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-widest text-gold-600">
+              {dict.home.partnersEyebrow}
+            </p>
+            <h2 className="mt-2 font-serif text-2xl font-bold text-navy-900 sm:text-3xl">
+              {dict.home.partnersTitle}
+            </h2>
+            <p className="mt-3 text-sm text-slate-600 sm:text-base">
+              {dict.home.partnersSubtitle}
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {dict.partners.map((partner) => (
+              <div
+                key={partner.id}
+                className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-5 executive-shadow transition hover:-translate-y-0.5"
+              >
+                <div className="relative h-16 w-full">
+                  <Image
+                    src={partner.image}
+                    alt={partner.alt}
+                    fill
+                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 220px"
+                    className="object-contain"
+                  />
+                </div>
+                <p className="mt-3 text-center text-xs font-semibold text-navy-900">
+                  {partner.name}
+                </p>
+              </div>
             ))}
           </div>
         </div>
