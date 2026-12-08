@@ -1,38 +1,19 @@
 import { NextResponse, type NextRequest } from "next/server";
 import crypto from "node:crypto";
 import { LOAN_PRODUCTS, calculateMonthlyPayment } from "@/lib/finance";
-import { checkRateLimit, loanApplicationSchema } from "@/lib/security";
-
-function getClientIp(request: NextRequest): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    return forwarded.split(",")[0]?.trim() || "unknown";
-  }
-  return request.headers.get("x-real-ip") ?? "unknown";
-}
+import { parseSecureJsonBody } from "@/lib/api-guard";
+import { loanApplicationSchema } from "@/lib/security";
 
 export async function POST(request: NextRequest) {
-  const ip = getClientIp(request);
-  const limit = checkRateLimit(`app:${ip}`, 8, 60_000);
-
-  if (!limit.allowed) {
-    return NextResponse.json(
-      { ok: false, code: "RATE_LIMIT" },
-      { status: 429 },
-    );
+  const guard = await parseSecureJsonBody(request, {
+    rateLimitPrefix: "app",
+    maxRequests: 8,
+  });
+  if (!guard.ok) {
+    return guard.response;
   }
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json(
-      { ok: false, code: "INVALID_JSON" },
-      { status: 400 },
-    );
-  }
-
-  const parsed = loanApplicationSchema.safeParse(body);
+  const parsed = loanApplicationSchema.safeParse(guard.body);
   if (!parsed.success) {
     return NextResponse.json(
       {
@@ -44,7 +25,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Honeypot triggered -> silently reject without forwarding
+  // Honeypot triggered -> reject without forwarding
   if (parsed.data.website && parsed.data.website.length > 0) {
     return NextResponse.json(
       { ok: false, code: "REJECTED" },

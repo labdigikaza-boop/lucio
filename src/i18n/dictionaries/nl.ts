@@ -45,9 +45,9 @@ export const nl: Dictionary = {
         "Dien uw financieringsaanvraag in vier veilige stappen in en ontvang een voorlopige beoordeling.",
     },
     about: {
-      title: "Over Ons & Directie | Lucio Loan Financial",
+      title: "Over Ons | Lucio Loan Financial",
       description:
-        "Maak kennis met Marcelino Duig, CEO van Lucio Loan Financial, en onze verantwoorde kredietverlening.",
+        "Ontdek de missie van Lucio Loan Financial en onze verantwoorde kredietverlening.",
     },
     contact: {
       title: "Contact | Lucio Loan Financial",
@@ -271,6 +271,8 @@ export const nl: Dictionary = {
       employmentStatus: "Beroepssituatie",
       monthlyIncome: "Netto maandinkomen (€)",
       monthlyExpenses: "Bestaande maandlasten (€)",
+      shortMessage: "Kort bericht (optioneel)",
+      shortMessagePlaceholder: "Geef een korte toelichting op uw project of bereikbaarheid...",
       consentPrivacy:
         "Ik stem in met de verwerking van mijn gegevens voor beoordeling volgens het privacybeleid.",
       consentCreditNotice:

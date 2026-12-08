@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Globe, ShieldCheck, ArrowRight } from "lucide-react";
@@ -53,78 +52,51 @@ export default async function AboutPage({
           </p>
         </div>
 
-        {/* Story & Leadership */}
-        <div className="mt-12 grid gap-8 lg:grid-cols-12">
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 executive-shadow sm:p-8 lg:col-span-7">
-            <h2 className="font-serif text-2xl font-bold text-navy-900">
-              {dict.aboutPage.storyTitle}
-            </h2>
-            <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-              {dict.aboutPage.storyParagraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
+        {/* Story & Guiding Values */}
+        <section className="mt-12 rounded-2xl border border-slate-200 bg-white p-6 executive-shadow sm:p-8 lg:p-10">
+          <h2 className="font-serif text-2xl font-bold text-navy-900">
+            {dict.aboutPage.storyTitle}
+          </h2>
+          <div className="mt-4 max-w-4xl space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+            {dict.aboutPage.storyParagraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {dict.aboutPage.values.map((value) => (
-                <div
-                  key={value.title}
-                  className="rounded-xl border border-slate-200/80 bg-ivory-50 p-4"
-                >
-                  <div className="flex items-center gap-2 text-navy-900">
-                    <ShieldCheck
-                      className="h-4 w-4 text-gold-600"
-                      aria-hidden="true"
-                    />
-                    <h3 className="font-serif text-base font-bold">
-                      {value.title}
-                    </h3>
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                    {value.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <aside className="rounded-2xl bg-navy-900 p-6 text-white executive-shadow sm:p-8 lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">
-              {dict.aboutPage.leadershipEyebrow}
-            </p>
-            <div className="mt-4 overflow-hidden rounded-xl border border-gold-400/30 bg-navy-950">
-              <div className="relative aspect-[4/3] w-full">
-                <Image
-                  src="/images/ceo-marcelino-duig.jpg"
-                  alt={dict.home.ceoImageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 420px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-            <h2 className="mt-5 font-serif text-xl font-bold text-white">
-              {dict.aboutPage.leadershipTitle}
-            </h2>
-            <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-300">
-              {dict.aboutPage.leadershipBio.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-
-            <div className="mt-6">
-              <Link
-                href={`/${locale}/contact`}
-                className="inline-flex items-center gap-2 rounded-xl bg-gold-500 px-5 py-2.5 text-sm font-bold text-navy-950 transition hover:bg-gold-400"
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {dict.aboutPage.values.map((value) => (
+              <div
+                key={value.title}
+                className="rounded-xl border border-slate-200/80 bg-ivory-50 p-4"
               >
-                <span>{dict.nav.contact}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </aside>
-        </div>
+                <div className="flex items-center gap-2 text-navy-900">
+                  <ShieldCheck
+                    className="h-4 w-4 text-gold-600"
+                    aria-hidden="true"
+                  />
+                  <h3 className="font-serif text-base font-bold">
+                    {value.title}
+                  </h3>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {value.description}
+                </p>
+              </div>
+            ))}
+          </div>
 
-        {/* 7 Languages Showcase */}
+          <div className="mt-8">
+            <Link
+              href={`/${locale}/contact`}
+              className="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-navy-800"
+            >
+              <span>{dict.nav.contact}</span>
+              <ArrowRight className="h-4 w-4 text-gold-400" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
+        {/* Languages Showcase */}
         <section className="mt-14 rounded-2xl border border-slate-200 bg-white p-6 executive-shadow sm:p-8">
           <div className="flex items-center gap-2.5 text-gold-600">
             <Globe className="h-5 w-5" aria-hidden="true" />

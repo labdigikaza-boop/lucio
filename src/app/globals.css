@@ -54,3 +54,26 @@
 .gold-rule {
   background: linear-gradient(90deg, #c8922b 0%, #e0b053 50%, #c8922b 100%);
 }
+
+@keyframes partner-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-partner-marquee {
+  animation: partner-marquee 26s linear infinite;
+}
+
+.partner-marquee-wrapper:hover .animate-partner-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-partner-marquee {
+    animation: none;
+  }
+}

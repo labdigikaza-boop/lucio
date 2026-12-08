@@ -45,9 +45,9 @@ export const es: Dictionary = {
         "Envíe su solicitud de préstamo en cuatro pasos seguros y obtenga un estudio preliminar personalizado.",
     },
     about: {
-      title: "Sobre Nosotros y Dirección | Lucio Loan Financial",
+      title: "Sobre Nosotros | Lucio Loan Financial",
       description:
-        "Conozca a Marcelino Duig, CEO de Lucio Loan Financial, y nuestro enfoque de financiación responsable.",
+        "Conozca la misión de Lucio Loan Financial y nuestro enfoque de financiación responsable.",
     },
     contact: {
       title: "Contacto | Lucio Loan Financial",
@@ -271,6 +271,8 @@ export const es: Dictionary = {
       employmentStatus: "Situación laboral",
       monthlyIncome: "Ingresos netos mensuales (€)",
       monthlyExpenses: "Cargas mensuales actuales (€)",
+      shortMessage: "Mensaje breve (opcional)",
+      shortMessagePlaceholder: "Indique detalles sobre su proyecto o disponibilidad...",
       consentPrivacy:
         "Acepto el tratamiento de mis datos para evaluar esta solicitud conforme a la política de privacidad.",
       consentCreditNotice:

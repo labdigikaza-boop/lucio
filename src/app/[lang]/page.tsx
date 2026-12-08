@@ -246,14 +246,9 @@ export default async function HomePage({
                   className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 executive-shadow"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-serif text-xl font-bold text-navy-900">
-                        {product.name}
-                      </h3>
-                      <span className="rounded-full bg-gold-100 px-2.5 py-1 font-mono text-xs font-semibold text-gold-600 tabular-nums">
-                        {spec.minAprPercent.toFixed(2)}%–{spec.maxAprPercent.toFixed(2)}%
-                      </span>
-                    </div>
+                    <h3 className="font-serif text-xl font-bold text-navy-900">
+                      {product.name}
+                    </h3>
                     <p className="mt-2 text-sm font-medium text-slate-700">
                       {product.tagline}
                     </p>
@@ -395,26 +390,35 @@ export default async function HomePage({
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {dict.partners.map((partner) => (
-              <div
-                key={partner.id}
-                className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-5 executive-shadow transition hover:-translate-y-0.5"
-              >
-                <div className="relative h-16 w-full">
-                  <Image
-                    src={partner.image}
-                    alt={partner.alt}
-                    fill
-                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 220px"
-                    className="object-contain"
-                  />
-                </div>
-                <p className="mt-3 text-center text-xs font-semibold text-navy-900">
-                  {partner.name}
-                </p>
-              </div>
-            ))}
+          <div className="partner-marquee-wrapper relative mt-10 overflow-hidden">
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-ivory-50 to-transparent sm:w-20" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-ivory-50 to-transparent sm:w-20" />
+
+            <div className="animate-partner-marquee flex w-max gap-5 py-2">
+              {[...dict.partners, ...dict.partners].map((partner, index) => {
+                const isClone = index >= dict.partners.length;
+                return (
+                  <div
+                    key={`${partner.id}-${index}`}
+                    aria-hidden={isClone || undefined}
+                    className="flex w-52 shrink-0 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-5 executive-shadow transition hover:-translate-y-0.5 sm:w-60"
+                  >
+                    <div className="relative h-16 w-full">
+                      <Image
+                        src={partner.image}
+                        alt={isClone ? "" : partner.alt}
+                        fill
+                        sizes="240px"
+                        className="object-contain"
+                      />
+                    </div>
+                    <p className="mt-3 text-center text-xs font-semibold text-navy-900">
+                      {partner.name}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

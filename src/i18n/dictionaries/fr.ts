@@ -45,9 +45,9 @@ export const fr: Dictionary = {
         "Déposez votre dossier de demande de prêt en quelques étapes sécurisées et obtenez une étude personnalisée.",
     },
     about: {
-      title: "À Propos & Direction | Lucio Loan Financial",
+      title: "À Propos | Lucio Loan Financial",
       description:
-        "Rencontrez Marcelino Duig, PDG de Lucio Loan Financial, et découvrez notre approche responsable du financement.",
+        "Découvrez la mission de Lucio Loan Financial et notre approche responsable du financement.",
     },
     contact: {
       title: "Contact | Lucio Loan Financial",
@@ -271,6 +271,8 @@ export const fr: Dictionary = {
       employmentStatus: "Situation professionnelle",
       monthlyIncome: "Revenus nets mensuels (€)",
       monthlyExpenses: "Charges mensuelles existantes (€)",
+      shortMessage: "Message court (optionnel)",
+      shortMessagePlaceholder: "Précisez votre projet ou vos disponibilités...",
       consentPrivacy:
         "J'accepte que mes informations soient traitées pour l'étude de ma demande conformément à la politique de confidentialité.",
       consentCreditNotice:

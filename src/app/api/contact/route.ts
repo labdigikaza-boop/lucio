@@ -1,37 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
 import crypto from "node:crypto";
-import { checkRateLimit, contactMessageSchema } from "@/lib/security";
-
-function getClientIp(request: NextRequest): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    return forwarded.split(",")[0]?.trim() || "unknown";
-  }
-  return request.headers.get("x-real-ip") ?? "unknown";
-}
+import { parseSecureJsonBody } from "@/lib/api-guard";
+import { contactMessageSchema } from "@/lib/security";
 
 export async function POST(request: NextRequest) {
-  const ip = getClientIp(request);
-  const limit = checkRateLimit(`contact:${ip}`, 10, 60_000);
-
-  if (!limit.allowed) {
-    return NextResponse.json(
-      { ok: false, code: "RATE_LIMIT" },
-      { status: 429 },
-    );
+  const guard = await parseSecureJsonBody(request, {
+    rateLimitPrefix: "contact",
+    maxRequests: 10,
+  });
+  if (!guard.ok) {
+    return guard.response;
   }
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json(
-      { ok: false, code: "INVALID_JSON" },
-      { status: 400 },
-    );
-  }
-
-  const parsed = contactMessageSchema.safeParse(body);
+  const parsed = contactMessageSchema.safeParse(guard.body);
   if (!parsed.success) {
     return NextResponse.json(
       {

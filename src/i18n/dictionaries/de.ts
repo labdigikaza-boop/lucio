@@ -45,9 +45,9 @@ export const de: Dictionary = {
         "Reichen Sie Ihre Finanzierungsanfrage in vier sicheren Schritten ein und erhalten Sie eine individuelle Vorprüfung.",
     },
     about: {
-      title: "Über uns & Leitung | Lucio Loan Financial",
+      title: "Über uns | Lucio Loan Financial",
       description:
-        "Lernen Sie Marcelino Duig, CEO von Lucio Loan Financial, und unsere Grundsätze verantwortungsvoller Kreditvergabe kennen.",
+        "Erfahren Sie mehr über die Mission von Lucio Loan Financial und unsere Grundsätze verantwortungsvoller Kreditvergabe.",
     },
     contact: {
       title: "Kontakt | Lucio Loan Financial",
@@ -271,6 +271,8 @@ export const de: Dictionary = {
       employmentStatus: "Berufsstatus",
       monthlyIncome: "Monatliches Nettoeinkommen (€)",
       monthlyExpenses: "Bestehende Monatsbelastungen (€)",
+      shortMessage: "Kurze Nachricht (optional)",
+      shortMessagePlaceholder: "Geben Sie kurze Hinweise zu Ihrem Vorhaben an...",
       consentPrivacy:
         "Ich stimme der Verarbeitung meiner Daten zur Antragsprüfung gemäß Datenschutzerklärung zu.",
       consentCreditNotice:

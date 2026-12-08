@@ -29,6 +29,7 @@ describe("Security validation & rate limiting", () => {
       email: "claire.martin@example.org",
       phone: "+33 6 12 34 56 78",
       monthlyIncome: 3400,
+      shortMessage: "Disponible en fin de journée pour échanger.",
       consentPrivacy: true,
       consentCreditNotice: true,
       website: "",

@@ -152,6 +152,8 @@ export interface Dictionary {
       employmentStatus: string;
       monthlyIncome: string;
       monthlyExpenses: string;
+      shortMessage: string;
+      shortMessagePlaceholder: string;
       consentPrivacy: string;
       consentCreditNotice: string;
     };

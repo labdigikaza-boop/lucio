@@ -47,6 +47,7 @@ export const loanApplicationSchema = z.object({
     .optional(),
   monthlyIncome: z.coerce.number().min(500).max(500000),
   monthlyExpenses: z.coerce.number().min(0).max(500000).optional(),
+  shortMessage: z.string().trim().max(500).transform(sanitizeText).optional(),
   consentPrivacy: z.literal(true),
   consentCreditNotice: z.literal(true),
   website: z.string().max(0).optional(), // honeypot
@@ -71,7 +72,16 @@ interface RateLimitBucket {
   resetAt: number;
 }
 
+const MAX_RATE_LIMIT_BUCKETS = 5000;
 const rateLimitStore = new Map<string, RateLimitBucket>();
+
+function pruneExpiredBuckets(now: number): void {
+  for (const [bucketKey, bucket] of rateLimitStore.entries()) {
+    if (bucket.resetAt <= now) {
+      rateLimitStore.delete(bucketKey);
+    }
+  }
+}
 
 export function checkRateLimit(
   key: string,
@@ -82,6 +92,13 @@ export function checkRateLimit(
   const existing = rateLimitStore.get(key);
 
   if (!existing || existing.resetAt <= now) {
+    if (rateLimitStore.size >= MAX_RATE_LIMIT_BUCKETS) {
+      pruneExpiredBuckets(now);
+      if (rateLimitStore.size >= MAX_RATE_LIMIT_BUCKETS) {
+        const oldestKey = rateLimitStore.keys().next().value;
+        if (oldestKey) rateLimitStore.delete(oldestKey);
+      }
+    }
     const next: RateLimitBucket = { count: 1, resetAt: now + windowMs };
     rateLimitStore.set(key, next);
     return { allowed: true, remaining: maxRequests - 1, resetAt: next.resetAt };

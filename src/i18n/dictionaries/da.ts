@@ -45,9 +45,9 @@ export const da: Dictionary = {
         "Indsend din finansieringsansøgning i to sikre trin og få en personlig forhåndsvurdering.",
     },
     about: {
-      title: "Om os & Ledelse | Lucio Loan Financial",
+      title: "Om os | Lucio Loan Financial",
       description:
-        "Mød Marcelino Duig, CEO for Lucio Loan Financial, og lær om vores ansvarlige udlånspraksis.",
+        "Lær om Lucio Loan Financials mission og vores ansvarlige udlånspraksis.",
     },
     contact: {
       title: "Kontakt | Lucio Loan Financial",
@@ -271,6 +271,8 @@ export const da: Dictionary = {
       employmentStatus: "Beskæftigelsesstatus",
       monthlyIncome: "Netto månedsindkomst (€)",
       monthlyExpenses: "Eksisterende månedlige udgifter (€)",
+      shortMessage: "Kort besked (valgfri)",
+      shortMessagePlaceholder: "Tilføj en kort note om dit projekt eller træffetid...",
       consentPrivacy:
         "Jeg accepterer behandling af mine oplysninger til vurdering af ansøgningen i henhold til privatlivspolitikken.",
       consentCreditNotice:

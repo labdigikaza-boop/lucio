@@ -47,6 +47,7 @@ export function LoanApplicationForm({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [monthlyIncome, setMonthlyIncome] = useState<number>(3200);
+  const [shortMessage, setShortMessage] = useState("");
   const [consentPrivacy, setConsentPrivacy] = useState(false);
   const [consentCreditNotice, setConsentCreditNotice] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
@@ -116,6 +117,7 @@ export function LoanApplicationForm({
           email,
           phone,
           monthlyIncome,
+          shortMessage: shortMessage.trim() || undefined,
           consentPrivacy,
           consentCreditNotice,
           website,
@@ -387,6 +389,24 @@ export function LoanApplicationForm({
                   />
                 </div>
               </div>
+
+              <div>
+                <label
+                  htmlFor="app-shortMessage"
+                  className="block text-sm font-semibold text-navy-900"
+                >
+                  {dict.applyPage.fields.shortMessage}
+                </label>
+                <textarea
+                  id="app-shortMessage"
+                  rows={3}
+                  maxLength={500}
+                  placeholder={dict.applyPage.fields.shortMessagePlaceholder}
+                  value={shortMessage}
+                  onChange={(e) => setShortMessage(e.target.value)}
+                  className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                />
+              </div>
             </div>
           )}
 
@@ -402,6 +422,11 @@ export function LoanApplicationForm({
                   {formatCurrency(amount, locale)} · {months}{" "}
                   {dict.simulator.monthsUnit}
                 </p>
+                {shortMessage.trim().length > 0 && (
+                  <p className="mt-2 border-t border-slate-200 pt-2 text-xs text-slate-600">
+                    {shortMessage.trim()}
+                  </p>
+                )}
               </div>
 
               <label className="flex items-start gap-3 text-sm text-slate-700">
