@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach } from "vitest";
+import { describe, expect, it, beforeEach, vi, afterEach } from "vitest";
 import {
   checkRateLimit,
   contactMessageSchema,
@@ -6,6 +6,7 @@ import {
   resetRateLimitStore,
   sanitizeText,
 } from "@/lib/security";
+import { deliverNotificationEmail } from "@/lib/mailer";
 
 describe("Security validation & rate limiting", () => {
   beforeEach(() => {
@@ -74,5 +75,57 @@ describe("Security validation & rate limiting", () => {
       expect(checkRateLimit("test-ip", 3, 60_000).allowed).toBe(true);
     }
     expect(checkRateLimit("test-ip", 3, 60_000).allowed).toBe(false);
+  });
+});
+
+describe("Notification email delivery", () => {
+  const originalEnv = { ...process.env };
+
+  afterEach(() => {
+    process.env = { ...originalEnv };
+    vi.unstubAllGlobals();
+  });
+
+  it("sends email to contact@lucioloanfinanxial.com when RESEND_API_KEY is configured", async () => {
+    process.env.RESEND_API_KEY = "re_test_key";
+    delete process.env.MAIL_TO;
+
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await deliverNotificationEmail({
+      subject: "Test Demande",
+      replyTo: "client@example.org",
+      rows: [["Nom", "<Claire>"]],
+    });
+
+    expect(result).toEqual({ ok: true, mode: "live" });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const parsed = JSON.parse(String(init.body)) as {
+      to: string[];
+      html: string;
+      reply_to: string;
+    };
+    expect(parsed.to).toEqual(["contact@lucioloanfinanxial.com"]);
+    expect(parsed.reply_to).toBe("client@example.org");
+    expect(parsed.html).toContain("&lt;Claire&gt;");
+  });
+
+  it("fails closed in Vercel production when RESEND_API_KEY is missing", async () => {
+    delete process.env.RESEND_API_KEY;
+    process.env.VERCEL_ENV = "production";
+
+    const result = await deliverNotificationEmail({
+      subject: "Test",
+      replyTo: "client@example.org",
+      rows: [["Nom", "Claire"]],
+    });
+
+    expect(result).toEqual({
+      ok: false,
+      status: 503,
+      code: "DELIVERY_NOT_CONFIGURED",
+    });
   });
 });

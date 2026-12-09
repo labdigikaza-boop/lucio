@@ -40,7 +40,7 @@ export function Footer({ locale, dict }: FooterProps) {
               <p className="font-serif text-lg font-bold text-white">
                 {dict.brand.name}
               </p>
-              <p className="text-xs text-gold-400">{dict.brand.ceoName}</p>
+              <p className="text-xs text-gold-400">{dict.brand.shortTagline}</p>
             </div>
           </Link>
           <p className="mt-4 text-sm leading-relaxed text-slate-400">
@@ -155,9 +155,7 @@ export function Footer({ locale, dict }: FooterProps) {
           <p>
             © {year} {dict.footer.rights}
           </p>
-          <p>
-            {dict.brand.ceoName} — {dict.brand.ceoTitle}
-          </p>
+          <p>{dict.brand.shortTagline}</p>
         </div>
       </div>
     </footer>

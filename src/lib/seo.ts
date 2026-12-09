@@ -6,16 +6,26 @@ export function getBaseUrl(): string {
   if (configured && /^https?:\/\//i.test(configured)) {
     return configured.replace(/\/+$/, "");
   }
-  return "https://lucio-loan-financial.vercel.app";
+  const vercelProdUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProdUrl) {
+    return `https://${vercelProdUrl.replace(/^https?:\/\//i, "").replace(/\/+$/, "")}`;
+  }
+  const vercelUrl = process.env.VERCEL_URL?.trim();
+  if (vercelUrl) {
+    return `https://${vercelUrl.replace(/^https?:\/\//i, "").replace(/\/+$/, "")}`;
+  }
+  return "https://lucioloanfinanxial.com";
 }
 
 export function buildLocaleAlternates(locale: Locale, subPath = "") {
-  const normalizedPath = subPath.startsWith("/") || subPath === "" ? subPath : `/${subPath}`;
+  const normalizedPath =
+    subPath.startsWith("/") || subPath === "" ? subPath : `/${subPath}`;
   const baseUrl = getBaseUrl();
 
   const languages: Record<string, string> = {};
   for (const loc of LOCALES) {
-    languages[LOCALE_METADATA[loc].hreflang] = `${baseUrl}/${loc}${normalizedPath}`;
+    languages[LOCALE_METADATA[loc].hreflang] =
+      `${baseUrl}/${loc}${normalizedPath}`;
   }
   languages["x-default"] = `${baseUrl}/fr${normalizedPath}`;
 

@@ -4,8 +4,6 @@ export const nl: Dictionary = {
   brand: {
     name: "Lucio Loan Financial",
     shortTagline: "Gestructureerde financiering & vermogensadvies",
-    ceoName: "Marcelino Duig",
-    ceoTitle: "Algemeen Directeur (CEO)",
     logoAlt: "Officieel embleem van Lucio Loan Financial",
     creditWarning:
       "Geld lenen kost ook geld en moet worden terugbetaald. Controleer uw terugbetalingscapaciteit voordat u een verbintenis aangaat.",
@@ -27,7 +25,7 @@ export const nl: Dictionary = {
     home: {
       title: "Lucio Loan Financial | Transparante financieringsoplossingen",
       description:
-        "Bereken en vraag uw persoonlijke, hypothecaire of zakelijke financiering aan bij Lucio Loan Financial onder leiding van CEO Marcelino Duig.",
+        "Bereken en vraag uw individueel krediet, hypothecaire lening of bedrijfsfinanciering aan bij Lucio Loan Financial.",
     },
     solutions: {
       title: "Leningoplossingen | Lucio Loan Financial",
@@ -42,7 +40,7 @@ export const nl: Dictionary = {
     apply: {
       title: "Online Kredietaanvraag | Lucio Loan Financial",
       description:
-        "Dien uw financieringsaanvraag in vier veilige stappen in en ontvang een voorlopige beoordeling.",
+        "Dien uw financieringsaanvraag in twee veilige stappen in en ontvang een voorlopige beoordeling.",
     },
     about: {
       title: "Over Ons | Lucio Loan Financial",
@@ -67,12 +65,12 @@ export const nl: Dictionary = {
     trustBadges: [
       "Transparante tarieven zonder verborgen kosten",
       "AVG-conforme, beveiligde aanvraagbeoordeling",
-      "Begeleiding in 7 Europese talen",
+      "Meertalige Europese begeleiding",
     ],
     metrics: [
       { value: "24 u", label: "Indicatieve voorbeoordeling" },
       { value: "3,10 %", label: "Minimaal JKP bij kwalificatie" },
-      { value: "Meer dan 30 landen", label: "Native meertalig platform" },
+      { value: "Meer dan 30 landen", label: "Internationaal advies & bereik" },
       { value: "100 %", label: "Volledig aflossingsoverzicht" },
     ],
     platformEyebrow: "Geïntegreerd Digitaal Traject",
@@ -94,10 +92,8 @@ export const nl: Dictionary = {
     ceoEyebrow: "Woord van de Directie",
     ceoTitle: "“Financieel vertrouwen begint met de leesbaarheid van elke afspraak.”",
     ceoMessage:
-      "Bij Lucio Loan Financial wijzen wij ondoorzichtige clausules en onrealistische beloften af. Onze missie is huishoudens en ondernemers gestructureerde kredieten te bieden op basis van verantwoorde draagkrachttoetsing.",
-    ceoSignatureRole: "Algemeen Directeur — Lucio Loan Financial",
-    ceoImageAlt: "Portret van Marcelino Duig, CEO van Lucio Loan Financial",
-    ceoCta: "Ontdek ons bestuur",
+      "Bij Lucio Loan Financial wijzen wij ondoorzichtige clausules en onrealistische beloften af. Onze missie is huishoudens en ondernemers gestructureerde kredieten te bieden op basis van verantwoorde draagkrachttoetsing en persoonlijke begeleiding.",
+    ceoCta: "Ontdek onze aanpak",
     testimonialsEyebrow: "Klantervaringen",
     testimonialsTitle: "Zij vertrouwden ons hun financieringsproject toe.",
     testimonialsSubtitle:
@@ -255,8 +251,6 @@ export const nl: Dictionary = {
     subtitle:
       "Doorloop de twee stappen hieronder voor een persoonlijke voorbeoordeling binnen 24 werkuren.",
     steps: ["Project & Gegevens", "Bevestiging"],
-    previewBanner:
-      "Voorbeeldmodus: ingevoerde gegevens worden server-side gevalideerd, maar zonder productieconnectoren niet naar een live banksysteem verzonden.",
     fields: {
       loanType: "Kredietcategorie",
       amount: "Gevraagd bedrag (€)",
@@ -294,7 +288,7 @@ export const nl: Dictionary = {
     },
     summaryTitle: "Overzicht van uw aanvraag",
     estimatedMonthly: "Indicatief maandbedrag",
-    debtRatioLabel: "Geschatte schuldratio na lening",
+    debtRatioLabel: "Geschatte lastenratio",
     successTitle: "Uw aanvraag is geregistreerd",
     successSubtitle:
       "Een adviseur van Lucio Loan Financial beoordeelt uw gegevens en neemt spoedig contact op.",
@@ -303,23 +297,20 @@ export const nl: Dictionary = {
       "Er is een fout opgetreden bij het verzenden. Controleer uw gegevens.",
     errorRateLimit:
       "Te veel recente pogingen. Wacht een minuut voordat u het opnieuw probeert.",
-    errorValidation: "Vul alle verplichte velden van deze stap in.",
+    errorValidation:
+      "Vul alle verplichte velden correct in (naam, geldig e-mailadres, geldig telefoonnummer, bedrag en inkomen).",
+    errorDelivery:
+      "De verzendservice is tijdelijk niet beschikbaar. Probeer het over enkele ogenblikken opnieuw.",
   },
   aboutPage: {
-    eyebrow: "Instelling & Bestuur",
+    eyebrow: "Instelling & Aanpak",
     title: "Heldere, verantwoorde en mensgerichte financiering.",
     subtitle:
-      "Lucio Loan Financial bedient particulieren en bedrijven in zeven talen met maximale transparantie.",
+      "Lucio Loan Financial bedient particulieren en bedrijven internationaal met maximale transparantie.",
     storyTitle: "Onze adviesmissie",
     storyParagraphs: [
       "Opgericht vanuit de overtuiging dat kredietverlening begint met duidelijkheid en contractuele integriteit, biedt Lucio Loan Financial overzichtelijke financiering van simulator tot laatste termijn.",
       "Onze analisten beoordelen elk dossier op werkelijke terugbetalingscapaciteit, projectkwaliteit en budgettaire stabiliteit.",
-    ],
-    leadershipEyebrow: "Directie",
-    leadershipTitle: "Marcelino Duig — Algemeen Directeur (CEO)",
-    leadershipBio: [
-      "Als CEO stuurt Marcelino Duig het verantwoorde kredietbeleid, naleving van regelgeving en het meertalige platform aan.",
-      "Zijn prioriteit is digitale toegankelijkheid combineren met zorgvuldige, transparante menselijke beoordeling.",
     ],
     valuesTitle: "Onze vier kernprincipes",
     values: [
@@ -337,7 +328,7 @@ export const nl: Dictionary = {
       },
       {
         title: "Meertalige Nabijheid",
-        description: "Interfaces en begeleiding standaard beschikbaar in 7 Europese talen.",
+        description: "Interfaces en begeleiding standaard beschikbaar in 9 Europese talen.",
       },
     ],
     languagesTitle: "Een platform toegankelijk voor iedereen",
@@ -439,7 +430,7 @@ export const nl: Dictionary = {
   ],
   footer: {
     description:
-      "Lucio Loan Financial ontwikkelt gestructureerde en verantwoorde financieringsoplossingen onder leiding van Marcelino Duig.",
+      "Lucio Loan Financial ontwikkelt gestructureerde, transparante en verantwoorde financieringsoplossingen.",
     navigationTitle: "Navigatie",
     solutionsTitle: "Financiering",
     rights: "Lucio Loan Financial. Alle rechten voorbehouden.",

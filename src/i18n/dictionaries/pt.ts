@@ -4,8 +4,6 @@ export const pt: Dictionary = {
   brand: {
     name: "Lucio Loan Financial",
     shortTagline: "Financiamento estruturado e assessoria patrimonial",
-    ceoName: "Marcelino Duig",
-    ceoTitle: "Presidente Executivo (CEO)",
     logoAlt: "Emblema oficial da Lucio Loan Financial",
     creditWarning:
       "Um crédito é um compromisso vinculativo e deve ser reembolsado. Verifique a sua capacidade de pagamento antes de assumir o compromisso.",
@@ -27,7 +25,7 @@ export const pt: Dictionary = {
     home: {
       title: "Lucio Loan Financial | Soluções de financiamento transparentes",
       description:
-        "Simule e solicite financiamento pessoal, habitação ou empresarial com a Lucio Loan Financial, liderada pelo CEO Marcelino Duig.",
+        "Simule e solicite crédito individual, crédito habitação ou financiamento empresarial com a Lucio Loan Financial.",
     },
     solutions: {
       title: "Soluções de Crédito | Lucio Loan Financial",
@@ -42,7 +40,7 @@ export const pt: Dictionary = {
     apply: {
       title: "Pedido de Financiamento Online | Lucio Loan Financial",
       description:
-        "Submeta o seu pedido em quatro passos seguros e receba uma pré-análise personalizada.",
+        "Submeta o seu pedido em dois passos seguros e receba uma pré-análise personalizada.",
     },
     about: {
       title: "Sobre Nós | Lucio Loan Financial",
@@ -67,12 +65,12 @@ export const pt: Dictionary = {
     trustBadges: [
       "Taxas transparentes sem custos ocultos",
       "Análise segura em conformidade com o RGPD",
-      "Acompanhamento em 7 idiomas europeus",
+      "Acompanhamento multilingue europeu",
     ],
     metrics: [
       { value: "24 h", label: "Pré-análise indicativa do processo" },
       { value: "3,10 %", label: "TAEG mínima em processos elegíveis" },
-      { value: "Mais de 30 países", label: "Plataforma nativa multilingue" },
+      { value: "Mais de 30 países", label: "Cobertura e assessoria internacional" },
       { value: "100 %", label: "Plano de amortização acessível" },
     ],
     platformEyebrow: "Percurso Digital Integrado",
@@ -94,10 +92,8 @@ export const pt: Dictionary = {
     ceoEyebrow: "Mensagem da Direção",
     ceoTitle: "«A confiança financeira começa pela clareza de cada compromisso.»",
     ceoMessage:
-      "Na Lucio Loan Financial rejeitamos cláusulas opacas e promessas irrealistas. A nossa missão é oferecer a famílias e empresas crédito estruturado com avaliação responsável e acompanhamento próximo.",
-    ceoSignatureRole: "Presidente Executivo — Lucio Loan Financial",
-    ceoImageAlt: "Retrato de Marcelino Duig, CEO da Lucio Loan Financial",
-    ceoCta: "Conhecer a nossa governação",
+      "Na Lucio Loan Financial rejeitamos cláusulas opacas e promessas irrealistas. A nossa missão é oferecer a famílias e empresas crédito estruturado com avaliação responsável e acompanhamento próximo em cada etapa.",
+    ceoCta: "Conhecer a nossa abordagem",
     testimonialsEyebrow: "Testemunhos",
     testimonialsTitle: "Confiaram-nos o seu projeto de financiamento.",
     testimonialsSubtitle:
@@ -255,8 +251,6 @@ export const pt: Dictionary = {
     subtitle:
       "Preencha os dois passos abaixo para receber uma pré-avaliação em 24 horas úteis.",
     steps: ["Projeto & Dados", "Validação"],
-    previewBanner:
-      "Modo pré-visualização: os dados são validados no servidor, mas não são enviados para um sistema bancário real sem conectores de produção.",
     fields: {
       loanType: "Categoria de crédito",
       amount: "Montante pretendido (€)",
@@ -303,23 +297,20 @@ export const pt: Dictionary = {
       "Ocorreu um erro ao enviar. Verifique os campos e tente novamente.",
     errorRateLimit:
       "Demasiadas tentativas recentes. Aguarde um minuto antes de tentar novamente.",
-    errorValidation: "Preencha todos os campos obrigatórios deste passo.",
+    errorValidation:
+      "Preencha corretamente todos os campos obrigatórios (nome, e-mail válido, telefone válido, montante e rendimento).",
+    errorDelivery:
+      "O serviço de envio está temporariamente indisponível. Por favor, tente novamente dentro de momentos.",
   },
   aboutPage: {
-    eyebrow: "Instituição & Governação",
+    eyebrow: "Instituição & Abordagem",
     title: "Finanças legíveis, responsáveis e humanas.",
     subtitle:
-      "A Lucio Loan Financial apoia particulares e empresas em sete idiomas com rigor e transparência.",
+      "A Lucio Loan Financial apoia particulares e empresas a nível internacional com rigor e transparência.",
     storyTitle: "A nossa missão de acompanhamento",
     storyParagraphs: [
       "Fundada com a convicção de que o acesso ao crédito exige clareza e lealdade contratual, a Lucio Loan Financial estrutura financiamentos compreensíveis desde a simulação até à última prestação.",
       "Os nossos analistas avaliam cada pedido de acordo com a capacidade real de pagamento, o ativo financiado e a estabilidade do orçamento.",
-    ],
-    leadershipEyebrow: "Direção Executiva",
-    leadershipTitle: "Marcelino Duig — Presidente Executivo (CEO)",
-    leadershipBio: [
-      "À frente da Lucio Loan Financial, Marcelino Duig coordena a estratégia de crédito responsável, conformidade regulatória e plataforma multilingue.",
-      "A sua prioridade é aliar fluidez digital à responsabilidade de uma análise humana transparente.",
     ],
     valuesTitle: "Os nossos quatro princípios",
     values: [
@@ -337,7 +328,7 @@ export const pt: Dictionary = {
       },
       {
         title: "Proximidade Multilingue",
-        description: "Interfaces e acompanhamento disponíveis nativamente em 7 idiomas europeus.",
+        description: "Interfaces e acompanhamento disponíveis nativamente em 9 idiomas europeus.",
       },
     ],
     languagesTitle: "Uma plataforma acessível a todos",
@@ -439,7 +430,7 @@ export const pt: Dictionary = {
   ],
   footer: {
     description:
-      "A Lucio Loan Financial concebe soluções de financiamento estruturadas e responsáveis sob a liderança de Marcelino Duig.",
+      "A Lucio Loan Financial concebe soluções de financiamento estruturadas, transparentes e responsáveis.",
     navigationTitle: "Navegação",
     solutionsTitle: "Financiamento",
     rights: "Lucio Loan Financial. Todos os direitos reservados.",

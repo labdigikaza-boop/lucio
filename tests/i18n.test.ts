@@ -18,11 +18,12 @@ function collectStringLeaves(obj: unknown, prefix = ""): Array<[string, string]>
   return [];
 }
 
-const FORBIDDEN_RAW_FILENAMES = [
+const FORBIDDEN_STRINGS = [
   "Accueil.jpg",
   "Accueil 2.jpg",
   "logo du site.jpg",
-  "Marcelino Duig.jpg",
+  "Marcelino",
+  "Duig",
   "Témoignage _Hector Spent",
   "Témoignage _Manuella BIZON",
   "Témoignage _philippe Nikovic",
@@ -65,10 +66,9 @@ describe("Multilingual dictionaries (9 languages)", () => {
     }
   });
 
-  it("includes Marcelino Duig, 4 testimonials, 5 partner banks, and 2-step form without raw filenames", () => {
+  it("excludes forbidden names and raw filenames while preserving 4 testimonials, 5 partners, and 2-step form", () => {
     for (const locale of LOCALES) {
       const dict = DICTIONARIES[locale];
-      expect(dict.brand.ceoName).toBe("Marcelino Duig");
       expect(dict.applyPage.steps).toHaveLength(2);
       expect(dict.testimonials.map((t) => t.name)).toEqual([
         "Hector Spent",
@@ -81,7 +81,7 @@ describe("Multilingual dictionaries (9 languages)", () => {
       const allText = collectStringLeaves(dict)
         .map(([, v]) => v)
         .join(" ");
-      for (const forbidden of FORBIDDEN_RAW_FILENAMES) {
+      for (const forbidden of FORBIDDEN_STRINGS) {
         expect(allText).not.toContain(forbidden);
       }
     }

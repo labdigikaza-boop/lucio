@@ -4,8 +4,6 @@ export const da: Dictionary = {
   brand: {
     name: "Lucio Loan Financial",
     shortTagline: "Struktureret finansiering & formuerådgivning",
-    ceoName: "Marcelino Duig",
-    ceoTitle: "Administrerende direktør (CEO)",
     logoAlt: "Officielt emblem for Lucio Loan Financial",
     creditWarning:
       "Et lån er en bindende forpligtelse og skal tilbagebetales. Vurder din tilbagebetalingsevne, før du binder dig.",
@@ -27,12 +25,12 @@ export const da: Dictionary = {
     home: {
       title: "Lucio Loan Financial | Gennemsigtige finansieringsløsninger",
       description:
-        "Beregn og ansøg om individuel kredit, boliglån eller erhvervsfinansiering hos Lucio Loan Financial under ledelse af CEO Marcelino Duig.",
+        "Beregn og ansøg om individuel kredit, boliglån eller erhvervsfinansiering hos Lucio Loan Financial.",
     },
     solutions: {
       title: "Låneløsninger | Lucio Loan Financial",
       description:
-        "Udforsk vores løsninger inden for individuel kredit, realkredit, erhvervsfinansiering, samlelån og udstyrsfinansiering.",
+        "Udforsk vores løsninger inden for individuel kredit, boliglån, erhvervsfinansiering, samlelån og udstyrsfinansiering.",
     },
     simulator: {
       title: "Låne- & Afdragsberegner | Lucio Loan Financial",
@@ -59,7 +57,7 @@ export const da: Dictionary = {
     eyebrow: "Din kreditløsning",
     heroTitle: "Klare finansieringsløsninger til varige projekter.",
     heroSubtitle:
-      "Privatpersoner, erhvervsledere og boligkøbere får en grundig vurdering, overskuelige vilkår fra første beregning og personlig rådgivning.",
+      "Privatpersoner, erhvervsledere og boligkøbere får en grundig kreditvurdering, overskuelige vilkår fra første beregning og personlig rådgivning.",
     heroPrimaryCta: "Start beregning",
     heroSecondaryCta: "Se løsninger",
     heroImageAlt:
@@ -67,12 +65,12 @@ export const da: Dictionary = {
     trustBadges: [
       "Gennemsigtige renter uden skjulte gebyrer",
       "Sikker sagsbehandling i henhold til GDPR",
-      "Rådgivning på europæiske sprog",
+      "Flersproget europæisk rådgivning",
     ],
     metrics: [
       { value: "24 t", label: "Vejledende forhåndsvurdering" },
       { value: "3,10 %", label: "Laveste ÅOP for kvalificerede sager" },
-      { value: "Over 30 lande", label: "Flersproget rådgivningsplatform" },
+      { value: "Over 30 lande", label: "International rådgivning & dækning" },
       { value: "100 %", label: "Fuld indsigt i afdragsplan" },
     ],
     platformEyebrow: "Integreret Digital Proces",
@@ -95,9 +93,7 @@ export const da: Dictionary = {
     ceoTitle: "»Finansiel tillid begynder med gennemskuelighed i enhver forpligtelse.«",
     ceoMessage:
       "Hos Lucio Loan Financial afviser vi uigennemskuelige klausuler og urealistiske løfter. Vores mission er at tilbyde husstande og virksomheder strukturerede kreditløsninger baseret på ansvarlig vurdering af tilbagebetalingsevnen og tæt opfølgning i alle faser.",
-    ceoSignatureRole: "Administrerende direktør — Lucio Loan Financial",
-    ceoImageAlt: "Portræt af Marcelino Duig, CEO for Lucio Loan Financial",
-    ceoCta: "Læs om vores ledelse",
+    ceoCta: "Læs om vores tilgang",
     testimonialsEyebrow: "Kundeoplevelser",
     testimonialsTitle: "De betroede os deres finansieringsprojekt.",
     testimonialsSubtitle:
@@ -229,7 +225,7 @@ export const da: Dictionary = {
     subtitle:
       "Juster lånetype, hovedstol og løbetid for straks at se månedlig ydelse og afdragsplan.",
     loanTypeLabel: "Finansieringstype",
-    amountLabel: "Ønsket beløb",
+    amountLabel: "Ønsket hovedstol",
     durationLabel: "Løbetid",
     rateLabel: "Vejledende årlig rente",
     monthsUnit: "måneder",
@@ -255,8 +251,6 @@ export const da: Dictionary = {
     subtitle:
       "Udfyld de to trin nedenfor for at modtage en personlig forhåndsvurdering inden for 24 arbejdstimer.",
     steps: ["Projekt & Oplysninger", "Validering"],
-    previewBanner:
-      "Forhåndsvisningstilstand: indtastede data valideres på serveren, men sendes ikke til et live banksystem uden produktionsintegration.",
     fields: {
       loanType: "Lånekategori",
       amount: "Ønsket beløb (€)",
@@ -303,23 +297,20 @@ export const da: Dictionary = {
       "Der opstod en fejl under afsendelsen. Kontroller dine oplysninger og prøv igen.",
     errorRateLimit:
       "For mange forsøg på kort tid. Vent venligst et minut, før du prøver igen.",
-    errorValidation: "Udfyld venligst alle påkrævede felter i dette trin.",
+    errorValidation:
+      "Udfyld venligst alle påkrævede felter korrekt (navn, gyldig e-mail, gyldigt telefonnummer, beløb og indkomst).",
+    errorDelivery:
+      "Beskedtjenesten er midlertidigt utilgængelig. Prøv venligst igen om et øjeblik.",
   },
   aboutPage: {
-    eyebrow: "Institution & Ledelse",
+    eyebrow: "Institution & Tilgang",
     title: "Overskuelig, ansvarlig og menneskelig finansiering.",
     subtitle:
-      "Lucio Loan Financial støtter privatpersoner og virksomheder på tværs af flere sprog med kompromisløs gennemsigtighed.",
+      "Lucio Loan Financial støtter privatpersoner og virksomheder internationalt med kompromisløs gennemsigtighed.",
     storyTitle: "Vores rådgivningsmission",
     storyParagraphs: [
       "Grundlagt ud fra overbevisningen om, at adgang til kredit kræver klarhed og fair aftaler, strukturerer Lucio Loan Financial gennemskuelig finansiering fra første beregning til sidste afdrag.",
       "Vores analytikere vurderer hver sag ud fra reel tilbagebetalingsevne, projektkvalitet og husstandens økonomiske stabilitet.",
-    ],
-    leadershipEyebrow: "Direktion",
-    leadershipTitle: "Marcelino Duig — Administrerende direktør (CEO)",
-    leadershipBio: [
-      "Som CEO for Lucio Loan Financial leder Marcelino Duig strategien for ansvarlig kreditgivning, regulatorisk compliance og den flersprogede platform.",
-      "Hans fokus er at forene moderne digital brugervenlighed med ansvarlig og gennemsigtig menneskelig vurdering.",
     ],
     valuesTitle: "Vores fire kerneværdier",
     values: [
@@ -337,7 +328,7 @@ export const da: Dictionary = {
       },
       {
         title: "Flersproget Nærhed",
-        description: "Grænseflader og vejledning tilgængelig på centrale europæiske sprog.",
+        description: "Grænseflader og vejledning tilgængelig på 9 europæiske sprog.",
       },
     ],
     languagesTitle: "En platform tilgængelig for alle",
@@ -346,7 +337,7 @@ export const da: Dictionary = {
   },
   contactPage: {
     eyebrow: "Kundeservice & Support",
-    title: "Tal med en rådgiver",
+    title: "Kontakt en rådgiver",
     subtitle:
       "Har du spørgsmål om et lån, dokumenter eller din beregning? Send os en sikker besked via formularen nedenfor.",
     formTitle: "Send en sikker besked",
@@ -380,7 +371,7 @@ export const da: Dictionary = {
       role: "Selvstændig konsulent",
       loanCategory: "Individuel kredit",
       quote:
-        "Beregneren hjalp mig med at tilpasse løbetiden præcist til mit månedlige budget. Teamet behandlede min sag grundigt og hurtigt.",
+        "Beregneren hjalp mig med at tilpasse løbetiden præcist til min månedsindkomst. Teamet behandlede min sag grundigt og hurtigt.",
       image: "/images/client-manuella.jpg",
       alt: "Portræt af Manuella Bizon, kunde hos Lucio Loan Financial",
     },
@@ -439,7 +430,7 @@ export const da: Dictionary = {
   ],
   footer: {
     description:
-      "Lucio Loan Financial udvikler strukturerede og ansvarlige finansieringsløsninger under ledelse af Marcelino Duig.",
+      "Lucio Loan Financial udvikler strukturerede, gennemsigtige og ansvarlige finansieringsløsninger.",
     navigationTitle: "Navigation",
     solutionsTitle: "Finansiering",
     rights: "Lucio Loan Financial. Alle rettigheder forbeholdes.",

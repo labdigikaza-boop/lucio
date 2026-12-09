@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import {
   CheckCircle2,
-  AlertTriangle,
   ShieldCheck,
   ArrowRight,
   ArrowLeft,
@@ -25,6 +24,9 @@ interface LoanApplicationFormProps {
   initialMonths?: number;
 }
 
+const PHONE_REGEX = /^[+\d\s().-]{6,30}$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function LoanApplicationForm({
   locale,
   dict,
@@ -36,17 +38,17 @@ export function LoanApplicationForm({
 
   const [step, setStep] = useState(0);
   const [loanType, setLoanType] = useState<LoanTypeId>(defaultSpec.id);
-  const [amount, setAmount] = useState<number>(
-    initialAmount ?? defaultSpec.defaultAmount,
+  const [amountInput, setAmountInput] = useState<string>(
+    String(initialAmount ?? defaultSpec.defaultAmount),
   );
-  const [months, setMonths] = useState<number>(
-    initialMonths ?? defaultSpec.defaultMonths,
+  const [monthsInput, setMonthsInput] = useState<string>(
+    String(initialMonths ?? defaultSpec.defaultMonths),
   );
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [monthlyIncome, setMonthlyIncome] = useState<number>(3200);
+  const [incomeInput, setIncomeInput] = useState<string>("3200");
   const [shortMessage, setShortMessage] = useState("");
   const [consentPrivacy, setConsentPrivacy] = useState(false);
   const [consentCreditNotice, setConsentCreditNotice] = useState(false);
@@ -57,11 +59,22 @@ export function LoanApplicationForm({
   const [referenceId, setReferenceId] = useState<string | null>(null);
 
   const spec = LOAN_PRODUCTS[loanType];
+  const amount = Math.max(0, Number(amountInput) || 0);
+  const months = Math.max(0, Math.floor(Number(monthsInput) || 0));
+  const monthlyIncome = Math.max(0, Number(incomeInput) || 0);
 
-  const estimatedMonthly = useMemo(
-    () => calculateMonthlyPayment(amount, spec.annualRatePercent, months),
-    [amount, spec.annualRatePercent, months],
-  );
+  const handleLoanTypeChange = (nextType: LoanTypeId) => {
+    const nextSpec = LOAN_PRODUCTS[nextType];
+    setLoanType(nextType);
+    setAmountInput(String(nextSpec.defaultAmount));
+    setMonthsInput(String(nextSpec.defaultMonths));
+    setErrorMsg(null);
+  };
+
+  const estimatedMonthly = useMemo(() => {
+    if (amount <= 0 || months <= 0) return 0;
+    return calculateMonthlyPayment(amount, spec.annualRatePercent, months);
+  }, [amount, spec.annualRatePercent, months]);
 
   const debtRatio = useMemo(() => {
     if (monthlyIncome <= 0) return 0;
@@ -77,9 +90,10 @@ export function LoanApplicationForm({
       months > 300 ||
       firstName.trim().length < 2 ||
       lastName.trim().length < 2 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
-      phone.trim().length < 6 ||
-      monthlyIncome < 500
+      !EMAIL_REGEX.test(email.trim()) ||
+      !PHONE_REGEX.test(phone.trim()) ||
+      monthlyIncome < 500 ||
+      monthlyIncome > 500000
     ) {
       setErrorMsg(dict.applyPage.errorValidation);
       return false;
@@ -91,6 +105,15 @@ export function LoanApplicationForm({
     if (validateFirstStep()) {
       setStep(1);
     }
+  };
+
+  const handleReset = () => {
+    setReferenceId(null);
+    setStep(0);
+    setErrorMsg(null);
+    setConsentPrivacy(false);
+    setConsentCreditNotice(false);
+    setShortMessage("");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -112,10 +135,10 @@ export function LoanApplicationForm({
           loanType,
           amount,
           months,
-          firstName,
-          lastName,
-          email,
-          phone,
+          firstName: firstName.trim(),
+          lastName: lastName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
           monthlyIncome,
           shortMessage: shortMessage.trim() || undefined,
           consentPrivacy,
@@ -132,6 +155,11 @@ export function LoanApplicationForm({
 
       if (response.status === 429) {
         setErrorMsg(dict.applyPage.errorRateLimit);
+        return;
+      }
+
+      if (response.status === 502 || response.status === 503) {
+        setErrorMsg(dict.applyPage.errorDelivery);
         return;
       }
 
@@ -171,10 +199,7 @@ export function LoanApplicationForm({
         <div className="mt-8">
           <button
             type="button"
-            onClick={() => {
-              setReferenceId(null);
-              setStep(0);
-            }}
+            onClick={handleReset}
             className="rounded-xl bg-navy-900 px-6 py-3 text-sm font-semibold text-white hover:bg-navy-800"
           >
             {dict.applyPage.buttons.newRequest}
@@ -186,14 +211,6 @@ export function LoanApplicationForm({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50/80 px-4 py-3 text-xs leading-relaxed text-amber-950">
-        <AlertTriangle
-          className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
-          aria-hidden="true"
-        />
-        <p>{dict.applyPage.previewBanner}</p>
-      </div>
-
       <ol className="grid grid-cols-2 gap-3">
         {dict.applyPage.steps.map((label, idx) => {
           const active = idx === step;
@@ -250,7 +267,9 @@ export function LoanApplicationForm({
                   <select
                     id="app-loanType"
                     value={loanType}
-                    onChange={(e) => setLoanType(e.target.value as LoanTypeId)}
+                    onChange={(e) =>
+                      handleLoanTypeChange(e.target.value as LoanTypeId)
+                    }
                     className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
                   >
                     {(Object.keys(LOAN_PRODUCTS) as LoanTypeId[]).map((id) => (
@@ -271,11 +290,13 @@ export function LoanApplicationForm({
                   <input
                     id="app-amount"
                     type="number"
+                    inputMode="numeric"
                     min={2000}
                     max={1500000}
                     step={500}
-                    value={amount}
-                    onChange={(e) => setAmount(Number(e.target.value))}
+                    required
+                    value={amountInput}
+                    onChange={(e) => setAmountInput(e.target.value)}
                     className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
                   />
                 </div>
@@ -290,11 +311,13 @@ export function LoanApplicationForm({
                   <input
                     id="app-months"
                     type="number"
+                    inputMode="numeric"
                     min={12}
                     max={300}
                     step={6}
-                    value={months}
-                    onChange={(e) => setMonths(Number(e.target.value))}
+                    required
+                    value={monthsInput}
+                    onChange={(e) => setMonthsInput(e.target.value)}
                     className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
                   />
                 </div>
@@ -311,6 +334,8 @@ export function LoanApplicationForm({
                   <input
                     id="app-firstName"
                     type="text"
+                    autoComplete="given-name"
+                    required
                     maxLength={80}
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
@@ -328,6 +353,8 @@ export function LoanApplicationForm({
                   <input
                     id="app-lastName"
                     type="text"
+                    autoComplete="family-name"
+                    required
                     maxLength={80}
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
@@ -347,6 +374,8 @@ export function LoanApplicationForm({
                   <input
                     id="app-email"
                     type="email"
+                    autoComplete="email"
+                    required
                     maxLength={120}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -364,7 +393,10 @@ export function LoanApplicationForm({
                   <input
                     id="app-phone"
                     type="tel"
+                    autoComplete="tel"
+                    required
                     maxLength={30}
+                    placeholder="+33 6 00 00 00 00"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
@@ -381,10 +413,12 @@ export function LoanApplicationForm({
                   <input
                     id="app-income"
                     type="number"
+                    inputMode="numeric"
                     min={500}
                     max={500000}
-                    value={monthlyIncome}
-                    onChange={(e) => setMonthlyIncome(Number(e.target.value))}
+                    required
+                    value={incomeInput}
+                    onChange={(e) => setIncomeInput(e.target.value)}
                     className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
                   />
                 </div>
@@ -414,9 +448,9 @@ export function LoanApplicationForm({
             <div className="space-y-5">
               <div className="rounded-xl border border-slate-200 bg-ivory-50 p-5 text-sm">
                 <p className="font-semibold text-navy-900">
-                  {firstName} {lastName} — {email}
+                  {firstName.trim()} {lastName.trim()} — {email.trim()}
                 </p>
-                <p className="mt-1 text-slate-600">{phone}</p>
+                <p className="mt-1 text-slate-600">{phone.trim()}</p>
                 <p className="mt-2 font-medium text-navy-800">
                   {dict.products[loanType].name} ·{" "}
                   {formatCurrency(amount, locale)} · {months}{" "}
@@ -510,7 +544,9 @@ export function LoanApplicationForm({
 
           <dl className="mt-5 space-y-4 text-sm">
             <div className="flex justify-between border-b border-white/10 pb-3">
-              <dt className="text-slate-300">{dict.applyPage.fields.loanType}</dt>
+              <dt className="text-slate-300">
+                {dict.applyPage.fields.loanType}
+              </dt>
               <dd className="font-semibold text-white">
                 {dict.products[loanType].name}
               </dd>
@@ -522,19 +558,25 @@ export function LoanApplicationForm({
               </dd>
             </div>
             <div className="flex justify-between border-b border-white/10 pb-3">
-              <dt className="text-slate-300">{dict.simulator.durationLabel}</dt>
+              <dt className="text-slate-300">
+                {dict.simulator.durationLabel}
+              </dt>
               <dd className="font-mono font-semibold tabular-nums">
                 {months} {dict.simulator.monthsUnit}
               </dd>
             </div>
             <div className="flex justify-between border-b border-white/10 pb-3">
-              <dt className="text-slate-300">{dict.applyPage.estimatedMonthly}</dt>
+              <dt className="text-slate-300">
+                {dict.applyPage.estimatedMonthly}
+              </dt>
               <dd className="font-mono text-lg font-bold text-gold-400 tabular-nums">
                 {formatCurrency(estimatedMonthly, locale)}
               </dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-slate-300">{dict.applyPage.debtRatioLabel}</dt>
+              <dt className="text-slate-300">
+                {dict.applyPage.debtRatioLabel}
+              </dt>
               <dd
                 className={`font-mono font-semibold tabular-nums ${
                   debtRatio > 38 ? "text-amber-300" : "text-emerald-300"

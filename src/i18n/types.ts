@@ -30,8 +30,6 @@ export interface Dictionary {
   brand: {
     name: string;
     shortTagline: string;
-    ceoName: string;
-    ceoTitle: string;
     logoAlt: string;
     creditWarning: string;
   };
@@ -77,8 +75,6 @@ export interface Dictionary {
     ceoEyebrow: string;
     ceoTitle: string;
     ceoMessage: string;
-    ceoSignatureRole: string;
-    ceoImageAlt: string;
     ceoCta: string;
     testimonialsEyebrow: string;
     testimonialsTitle: string;
@@ -137,7 +133,6 @@ export interface Dictionary {
     title: string;
     subtitle: string;
     steps: [string, string];
-    previewBanner: string;
     fields: {
       loanType: string;
       amount: string;
@@ -180,6 +175,7 @@ export interface Dictionary {
     errorGeneric: string;
     errorRateLimit: string;
     errorValidation: string;
+    errorDelivery: string;
   };
   aboutPage: {
     eyebrow: string;
@@ -187,9 +183,6 @@ export interface Dictionary {
     subtitle: string;
     storyTitle: string;
     storyParagraphs: string[];
-    leadershipEyebrow: string;
-    leadershipTitle: string;
-    leadershipBio: string[];
     valuesTitle: string;
     values: Array<{ title: string; description: string }>;
     languagesTitle: string;

@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import crypto from "node:crypto";
 import { parseSecureJsonBody } from "@/lib/api-guard";
+import { deliverNotificationEmail } from "@/lib/mailer";
 import { contactMessageSchema } from "@/lib/security";
 
 export async function POST(request: NextRequest) {
@@ -31,13 +32,34 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const data = parsed.data;
   const referenceId = `MSG-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+
+  const delivery = await deliverNotificationEmail({
+    subject: `[Lucio Loan Financial] Contact ${referenceId} — ${data.subject}`,
+    replyTo: data.email,
+    rows: [
+      ["Référence", referenceId],
+      ["Langue", data.locale.toUpperCase()],
+      ["Nom complet", data.fullName],
+      ["E-mail", data.email],
+      ["Objet", data.subject],
+      ["Message", data.message],
+    ],
+  });
+
+  if (!delivery.ok) {
+    return NextResponse.json(
+      { ok: false, code: delivery.code },
+      { status: delivery.status },
+    );
+  }
 
   return NextResponse.json(
     {
       ok: true,
       referenceId,
-      mode: "preview",
+      mode: delivery.mode,
     },
     { status: 201 },
   );

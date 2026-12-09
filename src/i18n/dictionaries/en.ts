@@ -4,8 +4,6 @@ export const en: Dictionary = {
   brand: {
     name: "Lucio Loan Financial",
     shortTagline: "Structured Financing & Wealth Advisory",
-    ceoName: "Marcelino Duig",
-    ceoTitle: "Chief Executive Officer",
     logoAlt: "Official emblem of Lucio Loan Financial",
     creditWarning:
       "A loan is a binding commitment and must be repaid. Verify your repayment capacity before committing.",
@@ -27,7 +25,7 @@ export const en: Dictionary = {
     home: {
       title: "Lucio Loan Financial | Transparent Financing Solutions",
       description:
-        "Simulate and apply for personal, mortgage, or business financing with Lucio Loan Financial, led by CEO Marcelino Duig.",
+        "Simulate and apply for individual credit, mortgage loans, or business financing with Lucio Loan Financial.",
     },
     solutions: {
       title: "Loan Solutions | Lucio Loan Financial",
@@ -42,7 +40,7 @@ export const en: Dictionary = {
     apply: {
       title: "Online Loan Application | Lucio Loan Financial",
       description:
-        "Submit your financing request in four secure steps and receive a tailored preliminary review.",
+        "Submit your financing request in two secure steps and receive a tailored preliminary review.",
     },
     about: {
       title: "About | Lucio Loan Financial",
@@ -67,12 +65,12 @@ export const en: Dictionary = {
     trustBadges: [
       "Transparent rates with no hidden fees",
       "GDPR-aligned secure application review",
-      "Guidance in 7 European languages",
+      "Multilingual European advisory support",
     ],
     metrics: [
       { value: "24 h", label: "Indicative preliminary review" },
       { value: "3.10%", label: "Floor APR on eligible files" },
-      { value: "Over 30 countries", label: "Native multilingual platform" },
+      { value: "Over 30 countries", label: "International advisory coverage" },
       { value: "100%", label: "Full amortization visibility" },
     ],
     platformEyebrow: "Integrated Digital Journey",
@@ -95,9 +93,7 @@ export const en: Dictionary = {
     ceoTitle: "\"Financial trust begins with the clarity of every single commitment.\"",
     ceoMessage:
       "At Lucio Loan Financial, we reject opaque clauses and unrealistic promises. Our mission is to provide households and entrepreneurs with structured credit solutions backed by responsible affordability assessments and attentive support at every step.",
-    ceoSignatureRole: "Chief Executive Officer — Lucio Loan Financial",
-    ceoImageAlt: "Portrait of Marcelino Duig, CEO of Lucio Loan Financial",
-    ceoCta: "Discover our governance",
+    ceoCta: "Discover our approach",
     testimonialsEyebrow: "Client Stories",
     testimonialsTitle: "They trusted us with their financing project.",
     testimonialsSubtitle:
@@ -145,7 +141,7 @@ export const en: Dictionary = {
       highlights: [
         "Amounts from €2,000 to €75,000",
         "Flexible terms from 12 to 84 months",
-        "No usage invoice required for standard personal projects",
+        "No usage invoice required for standard projects",
       ],
       eligibility:
         "Verified tax residency, stable provable income, and balanced debt ratio.",
@@ -255,8 +251,6 @@ export const en: Dictionary = {
     subtitle:
       "Complete the two steps below to receive a personalized preliminary assessment within 24 business hours.",
     steps: ["Project & Details", "Validation"],
-    previewBanner:
-      "Preview mode: submitted data is strictly validated server-side but is not forwarded to a live banking core until production connectors are configured.",
     fields: {
       loanType: "Loan category",
       amount: "Requested amount (€)",
@@ -294,7 +288,7 @@ export const en: Dictionary = {
     },
     summaryTitle: "Application Summary",
     estimatedMonthly: "Indicative installment",
-    debtRatioLabel: "Estimated post-loan debt ratio",
+    debtRatioLabel: "Estimated payment-to-income ratio",
     successTitle: "Your application has been recorded",
     successSubtitle:
       "A Lucio Loan Financial advisor will review your parameters and follow up shortly.",
@@ -303,23 +297,20 @@ export const en: Dictionary = {
       "An error occurred while submitting. Please verify your entries and try again.",
     errorRateLimit:
       "Too many recent attempts. Please wait a minute before trying again.",
-    errorValidation: "Please complete all required fields in this step.",
+    errorValidation:
+      "Please complete all required fields accurately (name, valid email, valid phone number, amount, and income).",
+    errorDelivery:
+      "Our messaging service is temporarily unavailable. Please try again in a few moments.",
   },
   aboutPage: {
-    eyebrow: "Institution & Governance",
+    eyebrow: "Institution & Approach",
     title: "Readable, responsible, human-centered finance.",
     subtitle:
-      "Lucio Loan Financial serves individuals and businesses across seven languages with uncompromising rigor and transparency.",
+      "Lucio Loan Financial serves individuals and businesses internationally with uncompromising rigor and transparency.",
     storyTitle: "Our advisory mission",
     storyParagraphs: [
       "Founded on the conviction that access to credit demands clarity and contractual fairness first, Lucio Loan Financial structures readable financing from initial simulation to final installment.",
       "Rather than promoting opaque teaser offers, our analysts review each file based on genuine repayment capacity, financed asset quality, and household budget resilience.",
-    ],
-    leadershipEyebrow: "Executive Leadership",
-    leadershipTitle: "Marcelino Duig — Chief Executive Officer",
-    leadershipBio: [
-      "Leading Lucio Loan Financial, Marcelino Duig oversees responsible lending strategy, regulatory compliance, and the multilingual digital platform.",
-      "His priority is combining modern digital convenience with accountable, transparent human analysis for every client.",
     ],
     valuesTitle: "Our four guiding principles",
     values: [
@@ -337,7 +328,7 @@ export const en: Dictionary = {
       },
       {
         title: "Multilingual Access",
-        description: "Interfaces and guidance natively available in 7 European languages.",
+        description: "Interfaces and guidance natively available in 9 European languages.",
       },
     ],
     languagesTitle: "A platform accessible to all",
@@ -439,7 +430,7 @@ export const en: Dictionary = {
   ],
   footer: {
     description:
-      "Lucio Loan Financial designs structured, responsible financing solutions under the leadership of Marcelino Duig.",
+      "Lucio Loan Financial designs structured, transparent, and responsible financing solutions.",
     navigationTitle: "Navigation",
     solutionsTitle: "Financing",
     rights: "Lucio Loan Financial. All rights reserved.",

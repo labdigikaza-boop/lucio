@@ -66,11 +66,6 @@ export default async function HomePage({
     logo: `${baseUrl}/images/brand-logo.jpg`,
     image: `${baseUrl}/images/hero-advisory.jpg`,
     description: dict.seo.home.description,
-    founder: {
-      "@type": "Person",
-      name: dict.brand.ceoName,
-      jobTitle: dict.brand.ceoTitle,
-    },
     availableLanguage: [...LOCALES],
   };
 
@@ -283,7 +278,7 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* CEO Message — Marcelino Duig */}
+      {/* Management Message */}
       <section className="bg-navy-900 py-16 text-white lg:py-20">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">
@@ -295,14 +290,6 @@ export default async function HomePage({
           <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
             {dict.home.ceoMessage}
           </p>
-          <div className="mt-6">
-            <p className="font-serif text-lg font-bold text-white">
-              {dict.brand.ceoName}
-            </p>
-            <p className="text-xs font-medium text-gold-400">
-              {dict.home.ceoSignatureRole}
-            </p>
-          </div>
           <div className="mt-8">
             <Link
               href={`/${locale}/a-propos`}

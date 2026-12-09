@@ -25,6 +25,7 @@ export function ContactForm({ locale, dict }: ContactFormProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    setReferenceId(null);
 
     if (
       fullName.trim().length < 2 ||
@@ -44,10 +45,10 @@ export function ContactForm({ locale, dict }: ContactFormProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           locale,
-          fullName,
-          email,
-          subject,
-          message,
+          fullName: fullName.trim(),
+          email: email.trim(),
+          subject: subject.trim(),
+          message: message.trim(),
           consentPrivacy,
           website,
         }),
@@ -56,6 +57,14 @@ export function ContactForm({ locale, dict }: ContactFormProps) {
         ok?: boolean;
         referenceId?: string;
       };
+      if (response.status === 429) {
+        setErrorMsg(dict.applyPage.errorRateLimit);
+        return;
+      }
+      if (response.status === 502 || response.status === 503) {
+        setErrorMsg(dict.applyPage.errorDelivery);
+        return;
+      }
       if (!response.ok || !data.ok || !data.referenceId) {
         setErrorMsg(dict.contactPage.errorMessage);
         return;

@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import crypto from "node:crypto";
 import { LOAN_PRODUCTS, calculateMonthlyPayment } from "@/lib/finance";
 import { parseSecureJsonBody } from "@/lib/api-guard";
+import { deliverNotificationEmail } from "@/lib/mailer";
 import { loanApplicationSchema } from "@/lib/security";
 
 export async function POST(request: NextRequest) {
@@ -33,21 +34,48 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const spec = LOAN_PRODUCTS[parsed.data.loanType];
+  const data = parsed.data;
+  const spec = LOAN_PRODUCTS[data.loanType];
   const estimatedMonthlyPayment = calculateMonthlyPayment(
-    parsed.data.amount,
+    data.amount,
     spec.annualRatePercent,
-    parsed.data.months,
+    data.months,
   );
 
   const referenceId = `LLF-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+
+  const delivery = await deliverNotificationEmail({
+    subject: `[Lucio Loan Financial] Nouvelle demande ${referenceId}`,
+    replyTo: data.email,
+    rows: [
+      ["Référence", referenceId],
+      ["Langue", data.locale.toUpperCase()],
+      ["Catégorie", data.loanType],
+      ["Montant (€)", String(data.amount)],
+      ["Durée (mois)", String(data.months)],
+      ["Mensualité indicative (€)", String(estimatedMonthlyPayment)],
+      ["Prénom", data.firstName],
+      ["Nom", data.lastName],
+      ["E-mail", data.email],
+      ["Téléphone", data.phone],
+      ["Revenu mensuel net (€)", String(data.monthlyIncome)],
+      ["Message court", data.shortMessage || "—"],
+    ],
+  });
+
+  if (!delivery.ok) {
+    return NextResponse.json(
+      { ok: false, code: delivery.code },
+      { status: delivery.status },
+    );
+  }
 
   return NextResponse.json(
     {
       ok: true,
       referenceId,
       estimatedMonthlyPayment,
-      mode: "preview",
+      mode: delivery.mode,
     },
     { status: 201 },
   );

@@ -2,9 +2,8 @@
 
 ## 1. Synthèse de l'Implémentation
 - **Projet** : Lucio Loan Financial (plateforme institutionnelle, simulateur de crédit et demande de financement en ligne)
-- **Direction affichée** : Marcelino Duig, Président-Directeur Général (PDG) dans le message de direction sur l'accueil et le pied de page
 - **Stack technique** : Next.js 15 (`15.5.29`, App Router), React 19, TypeScript strict, Tailwind CSS v4, Zod, Lucide React, Vitest
-- **Statut de publication** : **Prêt pour déploiement Vercel/GitHub — Aucune publication en production effectuée sans accord explicite**
+- **Statut de publication** : **Prêt pour production Vercel & domaine Namecheap (`lucioloanfinanxial.com`)**
 
 ---
 
@@ -21,12 +20,12 @@ Défini dans [globals.css](file:///c:/Users/FALCON/Documents/LUcio/src/app/globa
 
 ## 3. Menu Validé & Pages Construites
 Toutes les routes publiques existent dans les **9 langues** via `src/app/[lang]/` :
-1. **Accueil** (`/[lang]`) — Hero (« Votre solution de crédit »), métriques clés (incluant « Plus de 30 pays »), présentation plateforme, gamme de financements sans badges de taux devant les 5 solutions, message de la direction sans photo du PDG, 4 témoignages clients (**Hector Spent**, **Manuella Bizon**, **Philippe Nikovic**, **Stanislas Beaudou**), bande défilante des **5 banques partenaires** (BCE, BNP Paribas, Danske Bank, Deutsche Bank, Swedbank), engagements sécurité.
+1. **Accueil** (`/[lang]`) — Hero (« Votre solution de crédit »), métriques clés (incluant « Plus de 30 pays »), présentation plateforme, gamme de financements sans badges de taux devant les 5 solutions, message de la direction (sans photo ni mention nominative), 4 témoignages clients (**Hector Spent**, **Manuella Bizon**, **Philippe Nikovic**, **Stanislas Beaudou**), bande défilante des **5 banques partenaires** (BCE, BNP Paribas, Danske Bank, Deutsche Bank, Swedbank), engagements sécurité.
 2. **Solutions de Prêt** (`/[lang]/solutions`) — 5 produits (`personal` / Crédit individuel, `mortgage`, `business`, `consolidation`, `equipment`), critères d'éligibilité et tableau comparatif.
 3. **Simulateur** (`/[lang]/simulateur`) — Calculateur temps réel (mensualité, intérêts totaux, total dû) + tableau d'amortissement mois par mois + transfert vers la demande.
-4. **Demande de Prêt** (`/[lang]/demande`) — Formulaire épuré en **2 étapes** (`Projet & Coordonnées` puis `Validation`) avec champ de message court optionnel (`shortMessage`), calcul du taux d'effort estimé et validation Zod client + serveur (`/api/applications`).
-5. **À Propos** (`/[lang]/a-propos`) — Mission, valeurs directrices et sélecteur « Une plateforme Accessible à tous » couvrant les 9 langues (sans photo ni mention de Marcelino Duig).
-6. **Contact** (`/[lang]/contact`) — Formulaire de contact sécurisé (`/api/contact`).
+4. **Demande de Prêt** (`/[lang]/demande`) — Formulaire épuré en **2 étapes** (`Projet & Coordonnées` puis `Validation`) avec champ de message court optionnel (`shortMessage`), calcul du taux d'effort estimé, validation Zod client + serveur et envoi par e-mail via `/api/applications`.
+5. **À Propos** (`/[lang]/a-propos`) — Mission, valeurs directrices et sélecteur « Une plateforme Accessible à tous » couvrant les 9 langues.
+6. **Contact** (`/[lang]/contact`) — Formulaire de contact sécurisé avec envoi par e-mail via `/api/contact`.
 
 ---
 
@@ -70,15 +69,10 @@ Les fichiers originaux de `dossier du site/` ont été conservés intacts. Les r
 
 ## 7. Résultats des Tests & Vérifications
 - `npm run lint` (`next lint`) : **Réussi (aucun warning ni erreur)**
-- `npm test` (`vitest run`) : **3 fichiers / 12 tests réussis** (`security.test.ts`, `finance.test.ts`, `i18n.test.ts`)
+- `npm test` (`vitest run`) : **3 fichiers / 14 tests réussis** (`security.test.ts`, `finance.test.ts`, `i18n.test.ts`)
 - `npm run build` (`next build`) : **Réussi — 63 pages statiques/SSG générées**
 - `npm run typecheck` (`tsc --noEmit`) : **Réussi (0 erreur)**
-- **Vérification serveur HTTP de production (`next start`)** :
-  - `/fr`, `/fr/a-propos`, `/fr/demande` : `200 OK`
-  - En-têtes vérifiés sur `/fr` : CSP sans `'unsafe-eval'`, `COOP=same-origin`, `CORP=same-origin`, `XFO=DENY`
-  - Sondes `/.env` et `/.git/config` : `404`
-  - Gardes API : `Content-Type` invalide → `415`, `Origin` externe → `403`, payload > 16 Ko → `413`
-  - `POST /api/applications` (payload 2 étapes avec `shortMessage`) : `201 Created` (`ok: true`, référence `LLF-...`, mensualité `344.76`)
+- **Envoi d'e-mails (`/api/applications` & `/api/contact`)** : configuré via [mailer.ts](file:///c:/Users/FALCON/Documents/LUcio/src/lib/mailer.ts) (API Resend) vers `contact@lucioloanfinanxial.com` (`MAIL_TO`). Variables à ajouter dans **Vercel → Settings → Environment Variables** : `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO`, `NEXT_PUBLIC_SITE_URL`.
 
 ---
 
