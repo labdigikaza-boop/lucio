@@ -57,6 +57,9 @@ export function LoanSimulator({
       ? clamp(initialMonths, initialSpec.minMonths, initialSpec.maxMonths)
       : initialSpec.defaultMonths,
   );
+  const [annualRate, setAnnualRate] = useState<number>(
+    clamp(initialSpec.annualRatePercent, 1.2, 3.0),
+  );
   const [showFullSchedule, setShowFullSchedule] = useState(false);
 
   const spec = LOAN_PRODUCTS[loanType];
@@ -66,12 +69,13 @@ export function LoanSimulator({
     setLoanType(nextType);
     setAmount(nextSpec.defaultAmount);
     setMonths(nextSpec.defaultMonths);
+    setAnnualRate(clamp(nextSpec.annualRatePercent, 1.2, 3.0));
     setShowFullSchedule(false);
   };
 
   const summary = useMemo(
-    () => calculateLoanSummary(amount, spec.annualRatePercent, months),
-    [amount, spec.annualRatePercent, months],
+    () => calculateLoanSummary(amount, annualRate, months),
+    [amount, annualRate, months],
   );
 
   const principalRatio =
@@ -176,13 +180,32 @@ export function LoanSimulator({
               </div>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-gold-500/30 bg-gold-100/50 px-4 py-3 text-sm">
-              <span className="font-medium text-navy-900">
-                {dict.simulator.rateLabel}
-              </span>
-              <span className="font-mono font-bold text-gold-600 tabular-nums">
-                {spec.annualRatePercent.toFixed(2)} %
-              </span>
+            <div className="rounded-xl border border-gold-500/30 bg-gold-100/50 p-4 text-sm">
+              <div className="flex items-center justify-between gap-4">
+                <label
+                  htmlFor="sim-rate"
+                  className="font-semibold text-navy-900"
+                >
+                  {dict.simulator.rateLabel}
+                </label>
+                <span className="font-mono text-base font-bold text-gold-600 tabular-nums">
+                  {annualRate.toFixed(2)} %
+                </span>
+              </div>
+              <input
+                id="sim-rate"
+                type="range"
+                min={1.2}
+                max={3.0}
+                step={0.05}
+                value={annualRate}
+                onChange={(e) => setAnnualRate(clamp(Number(e.target.value), 1.2, 3.0))}
+                className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-lg bg-ivory-200 accent-gold-600"
+              />
+              <div className="mt-1.5 flex justify-between text-xs text-slate-500 tabular-nums">
+                <span>1,20 %</span>
+                <span>3,00 %</span>
+              </div>
             </div>
           </div>
         </div>

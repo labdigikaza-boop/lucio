@@ -69,7 +69,7 @@ export const pt: Dictionary = {
     ],
     metrics: [
       { value: "24 h", label: "Pré-análise indicativa do processo" },
-      { value: "3,10 %", label: "TAEG mínima em processos elegíveis" },
+      { value: "1,20 %", label: "TAEG mínima em processos elegíveis" },
       { value: "Mais de 30 países", label: "Cobertura e assessoria internacional" },
       { value: "100 %", label: "Plano de amortização acessível" },
     ],
@@ -301,6 +301,18 @@ export const pt: Dictionary = {
       "Preencha corretamente todos os campos obrigatórios (nome, e-mail válido, telefone válido, montante e rendimento).",
     errorDelivery:
       "O serviço de envio está temporariamente indisponível. Por favor, tente novamente dentro de momentos.",
+    fieldErrors: {
+      amount: "Indique um montante entre 2.000 € e 1.500.000 €.",
+      months: "Indique um prazo entre 12 e 300 meses.",
+      firstName: "Introduza o seu nome próprio (mínimo 2 caracteres).",
+      lastName: "Introduza o seu apelido (mínimo 2 caracteres).",
+      email: "Introduza um endereço de e-mail válido (ex. nome@dominio.pt).",
+      phone: "Introduza um número de telefone válido (mínimo 6 dígitos).",
+      monthlyIncome: "Indique o seu rendimento líquido mensal (mínimo 500 €).",
+      consentPrivacy: "Aceite a política de privacidade para prosseguir.",
+      consentCreditNotice:
+        "Confirme que tomou conhecimento do compromisso de reembolso.",
+    },
   },
   aboutPage: {
     eyebrow: "Instituição & Abordagem",

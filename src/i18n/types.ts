@@ -176,6 +176,17 @@ export interface Dictionary {
     errorRateLimit: string;
     errorValidation: string;
     errorDelivery: string;
+    fieldErrors: {
+      amount: string;
+      months: string;
+      firstName: string;
+      lastName: string;
+      email: string;
+      phone: string;
+      monthlyIncome: string;
+      consentPrivacy: string;
+      consentCreditNotice: string;
+    };
   };
   aboutPage: {
     eyebrow: string;

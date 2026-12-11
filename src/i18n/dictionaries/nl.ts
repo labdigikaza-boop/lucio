@@ -69,7 +69,7 @@ export const nl: Dictionary = {
     ],
     metrics: [
       { value: "24 u", label: "Indicatieve voorbeoordeling" },
-      { value: "3,10 %", label: "Minimaal JKP bij kwalificatie" },
+      { value: "1,20 %", label: "Minimaal JKP bij kwalificatie" },
       { value: "Meer dan 30 landen", label: "Internationaal advies & bereik" },
       { value: "100 %", label: "Volledig aflossingsoverzicht" },
     ],
@@ -301,6 +301,18 @@ export const nl: Dictionary = {
       "Vul alle verplichte velden correct in (naam, geldig e-mailadres, geldig telefoonnummer, bedrag en inkomen).",
     errorDelivery:
       "De verzendservice is tijdelijk niet beschikbaar. Probeer het over enkele ogenblikken opnieuw.",
+    fieldErrors: {
+      amount: "Voer een bedrag in tussen € 2.000 en € 1.500.000.",
+      months: "Kies een looptijd tussen 12 en 300 maanden.",
+      firstName: "Vul uw voornaam in (minimaal 2 tekens).",
+      lastName: "Vul uw achternaam in (minimaal 2 tekens).",
+      email: "Voer een geldig e-mailadres in (bijv. naam@domein.nl).",
+      phone: "Voer een geldig telefoonnummer in (minimaal 6 cijfers).",
+      monthlyIncome: "Geef uw netto maandinkomen op (minimaal € 500).",
+      consentPrivacy: "Ga akkoord met het privacybeleid om verder te gaan.",
+      consentCreditNotice:
+        "Bevestig dat u op de hoogte bent van de terugbetalingsplicht.",
+    },
   },
   aboutPage: {
     eyebrow: "Instelling & Aanpak",

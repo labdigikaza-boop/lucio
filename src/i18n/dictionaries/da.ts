@@ -69,7 +69,7 @@ export const da: Dictionary = {
     ],
     metrics: [
       { value: "24 t", label: "Vejledende forhåndsvurdering" },
-      { value: "3,10 %", label: "Laveste ÅOP for kvalificerede sager" },
+      { value: "1,20 %", label: "Laveste ÅOP for kvalificerede sager" },
       { value: "Over 30 lande", label: "International rådgivning & dækning" },
       { value: "100 %", label: "Fuld indsigt i afdragsplan" },
     ],
@@ -301,6 +301,18 @@ export const da: Dictionary = {
       "Udfyld venligst alle påkrævede felter korrekt (navn, gyldig e-mail, gyldigt telefonnummer, beløb og indkomst).",
     errorDelivery:
       "Beskedtjenesten er midlertidigt utilgængelig. Prøv venligst igen om et øjeblik.",
+    fieldErrors: {
+      amount: "Angiv et beløb mellem 2.000 € og 1.500.000 €.",
+      months: "Angiv en løbetid mellem 12 og 300 måneder.",
+      firstName: "Indtast dit fornavn (mindst 2 tegn).",
+      lastName: "Indtast dit efternavn (mindst 2 tegn).",
+      email: "Indtast en gyldig e-mailadresse (f.eks. navn@domæne.dk).",
+      phone: "Indtast et gyldigt telefonnummer (mindst 6 cifre).",
+      monthlyIncome: "Angiv din netto månedsindkomst (mindst 500 €).",
+      consentPrivacy: "Acceptér venligst privatlivspolitikken for at fortsætte.",
+      consentCreditNotice:
+        "Bekræft venligst, at du er bekendt med tilbagebetalingspligten.",
+    },
   },
   aboutPage: {
     eyebrow: "Institution & Tilgang",

@@ -69,7 +69,7 @@ export const en: Dictionary = {
     ],
     metrics: [
       { value: "24 h", label: "Indicative preliminary review" },
-      { value: "3.10%", label: "Floor APR on eligible files" },
+      { value: "1.20%", label: "Floor APR on eligible files" },
       { value: "Over 30 countries", label: "International advisory coverage" },
       { value: "100%", label: "Full amortization visibility" },
     ],
@@ -301,6 +301,18 @@ export const en: Dictionary = {
       "Please complete all required fields accurately (name, valid email, valid phone number, amount, and income).",
     errorDelivery:
       "Our messaging service is temporarily unavailable. Please try again in a few moments.",
+    fieldErrors: {
+      amount: "Enter an amount between €2,000 and €1,500,000.",
+      months: "Enter a term between 12 and 300 months.",
+      firstName: "Enter your first name (at least 2 characters).",
+      lastName: "Enter your last name (at least 2 characters).",
+      email: "Enter a valid email address (e.g. name@domain.com).",
+      phone: "Enter a valid phone number (at least 6 digits).",
+      monthlyIncome: "Enter your net monthly income (minimum €500).",
+      consentPrivacy: "Please accept the privacy policy to continue.",
+      consentCreditNotice:
+        "Please acknowledge the binding repayment notice.",
+    },
   },
   aboutPage: {
     eyebrow: "Institution & Approach",

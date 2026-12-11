@@ -69,7 +69,7 @@ export const es: Dictionary = {
     ],
     metrics: [
       { value: "24 h", label: "Preestudio orientativo del expediente" },
-      { value: "3,10 %", label: "TAE mínima en expedientes elegibles" },
+      { value: "1,20 %", label: "TAE mínima en expedientes elegibles" },
       { value: "Más de 30 países", label: "Cobertura y asesoramiento internacional" },
       { value: "100 %", label: "Detalle de amortización accesible" },
     ],
@@ -301,6 +301,18 @@ export const es: Dictionary = {
       "Complete correctamente todos los campos obligatorios (nombre, correo, teléfono válido, importe e ingresos).",
     errorDelivery:
       "El servicio de mensajería no está disponible temporalmente. Inténtelo de nuevo en unos instantes.",
+    fieldErrors: {
+      amount: "Introduzca un importe entre 2.000 € y 1.500.000 €.",
+      months: "Indique un plazo entre 12 y 300 meses.",
+      firstName: "Introduzca su nombre (mínimo 2 caracteres).",
+      lastName: "Introduzca sus apellidos (mínimo 2 caracteres).",
+      email: "Introduzca un correo electrónico válido (ej. nombre@dominio.com).",
+      phone: "Introduzca un teléfono válido (mínimo 6 dígitos).",
+      monthlyIncome: "Indique sus ingresos netos mensuales (mínimo 500 €).",
+      consentPrivacy: "Debe aceptar la política de privacidad para continuar.",
+      consentCreditNotice:
+        "Debe confirmar que conoce el compromiso de reembolso.",
+    },
   },
   aboutPage: {
     eyebrow: "Institución y Enfoque",

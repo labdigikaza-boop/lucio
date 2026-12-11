@@ -69,7 +69,7 @@ export const it: Dictionary = {
     ],
     metrics: [
       { value: "24 h", label: "Valutazione preliminare indicativa" },
-      { value: "3,10 %", label: "TAEG minimo su pratiche idonee" },
+      { value: "1,20 %", label: "TAEG minimo su pratiche idonee" },
       { value: "Oltre 30 paesi", label: "Copertura e consulenza internazionale" },
       { value: "100 %", label: "Piano di ammortamento accessibile" },
     ],
@@ -301,6 +301,18 @@ export const it: Dictionary = {
       "Completate correttamente tutti i campi obbligatori (nome, e-mail valida, telefono valido, importo e reddito).",
     errorDelivery:
       "Il servizio di invio è temporaneamente non disponibile. Riprovate tra qualche istante.",
+    fieldErrors: {
+      amount: "Inserite un importo compreso tra 2.000 € e 1.500.000 €.",
+      months: "Indicate una durata compresa tra 12 e 300 mesi.",
+      firstName: "Inserite il vostro nome (almeno 2 caratteri).",
+      lastName: "Inserite il vostro cognome (almeno 2 caratteri).",
+      email: "Inserite un indirizzo e-mail valido (es. nome@dominio.it).",
+      phone: "Inserite un numero di telefono valido (almeno 6 cifre).",
+      monthlyIncome: "Indicate il reddito mensile netto (minimo 500 €).",
+      consentPrivacy: "Accettate l'informativa sulla privacy per continuare.",
+      consentCreditNotice:
+        "Confermate di aver preso visione dell'obbligo di rimborso.",
+    },
   },
   aboutPage: {
     eyebrow: "Istituzione & Approccio",

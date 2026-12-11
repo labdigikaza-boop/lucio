@@ -69,7 +69,7 @@ export const de: Dictionary = {
     ],
     metrics: [
       { value: "24 Std.", label: "Unverbindliche Vorprüfung" },
-      { value: "3,10 %", label: "Einstiegs-Effektivzins bei Bonität" },
+      { value: "1,20 %", label: "Einstiegs-Effektivzins bei Bonität" },
       { value: "Über 30 Länder", label: "Internationale Beratung & Begleitung" },
       { value: "100 %", label: "Vollständiger Tilgungsplan" },
     ],
@@ -301,6 +301,18 @@ export const de: Dictionary = {
       "Bitte füllen Sie alle Pflichtfelder korrekt aus (Name, gültige E-Mail, gültige Telefonnummer, Betrag und Einkommen).",
     errorDelivery:
       "Der Nachrichtenversand ist vorübergehend nicht verfügbar. Bitte versuchen Sie es in Kürze erneut.",
+    fieldErrors: {
+      amount: "Geben Sie einen Betrag zwischen 2.000 € und 1.500.000 € ein.",
+      months: "Wählen Sie eine Laufzeit zwischen 12 und 300 Monaten.",
+      firstName: "Geben Sie Ihren Vornamen ein (mindestens 2 Zeichen).",
+      lastName: "Geben Sie Ihren Nachnamen ein (mindestens 2 Zeichen).",
+      email: "Geben Sie eine gültige E-Mail-Adresse ein (z. B. name@domain.de).",
+      phone: "Geben Sie eine gültige Telefonnummer ein (mindestens 6 Ziffern).",
+      monthlyIncome: "Geben Sie Ihr monatliches Nettoeinkommen an (mindestens 500 €).",
+      consentPrivacy: "Bitte stimmen Sie der Datenschutzerklärung zu.",
+      consentCreditNotice:
+        "Bitte bestätigen Sie den Hinweis zur Rückzahlungspflicht.",
+    },
   },
   aboutPage: {
     eyebrow: "Institut & Ansatz",

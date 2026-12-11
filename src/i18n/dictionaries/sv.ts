@@ -69,7 +69,7 @@ export const sv: Dictionary = {
     ],
     metrics: [
       { value: "24 h", label: "Indikativ förhandsbedömning" },
-      { value: "3,10 %", label: "Lägsta effektiva ränta vid behörighet" },
+      { value: "1,20 %", label: "Lägsta effektiva ränta vid behörighet" },
       { value: "Över 30 länder", label: "Internationell rådgivning & täckning" },
       { value: "100 %", label: "Full insyn i amorteringsplanen" },
     ],
@@ -301,6 +301,18 @@ export const sv: Dictionary = {
       "Fyll i alla obligatoriska fält korrekt (namn, giltig e-postadress, giltigt telefonnummer, belopp och inkomst).",
     errorDelivery:
       "Meddelandetjänsten är tillfälligt otillgänglig. Försök igen om en liten stund.",
+    fieldErrors: {
+      amount: "Ange ett belopp mellan 2 000 € och 1 500 000 €.",
+      months: "Ange en löptid mellan 12 och 300 månader.",
+      firstName: "Ange ditt förnamn (minst 2 tecken).",
+      lastName: "Ange ditt efternamn (minst 2 tecken).",
+      email: "Ange en giltig e-postadress (t.ex. namn@domän.se).",
+      phone: "Ange ett giltigt telefonnummer (minst 6 siffror).",
+      monthlyIncome: "Ange din nettoinkomst per månad (minst 500 €).",
+      consentPrivacy: "Godkänn integritetspolicyn för att fortsätta.",
+      consentCreditNotice:
+        "Bekräfta att du känner till återbetalningsskyldigheten.",
+    },
   },
   aboutPage: {
     eyebrow: "Institution & Arbetssätt",

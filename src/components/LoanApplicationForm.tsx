@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   ArrowRight,
   ArrowLeft,
+  AlertCircle,
 } from "lucide-react";
 import {
   LOAN_PRODUCTS,
@@ -24,8 +25,57 @@ interface LoanApplicationFormProps {
   initialMonths?: number;
 }
 
+type FieldName =
+  | "amount"
+  | "months"
+  | "firstName"
+  | "lastName"
+  | "email"
+  | "phone"
+  | "monthlyIncome"
+  | "consentPrivacy"
+  | "consentCreditNotice";
+
+type FieldErrors = Partial<Record<FieldName, string>>;
+
 const PHONE_REGEX = /^[+\d\s().-]{6,30}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const FIELD_ELEMENT_IDS: Record<FieldName, string> = {
+  amount: "app-amount",
+  months: "app-months",
+  firstName: "app-firstName",
+  lastName: "app-lastName",
+  email: "app-email",
+  phone: "app-phone",
+  monthlyIncome: "app-income",
+  consentPrivacy: "app-consentPrivacy",
+  consentCreditNotice: "app-consentCreditNotice",
+};
+
+const STEP_1_FIELDS: FieldName[] = [
+  "amount",
+  "months",
+  "firstName",
+  "lastName",
+  "email",
+  "phone",
+  "monthlyIncome",
+];
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p
+      id={id}
+      role="alert"
+      className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-red-700"
+    >
+      <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <span>{message}</span>
+    </p>
+  );
+}
 
 export function LoanApplicationForm({
   locale,
@@ -55,49 +105,121 @@ export function LoanApplicationForm({
   const [website, setWebsite] = useState(""); // honeypot
 
   const [submitting, setSubmitting] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [referenceId, setReferenceId] = useState<string | null>(null);
 
   const spec = LOAN_PRODUCTS[loanType];
-  const amount = Math.max(0, Number(amountInput) || 0);
-  const months = Math.max(0, Math.floor(Number(monthsInput) || 0));
-  const monthlyIncome = Math.max(0, Number(incomeInput) || 0);
+  const amount = Number(amountInput);
+  const months = Math.floor(Number(monthsInput));
+  const monthlyIncome = Number(incomeInput);
+
+  const safeAmount = Number.isFinite(amount) ? Math.max(0, amount) : 0;
+  const safeMonths = Number.isFinite(months) ? Math.max(0, months) : 0;
+
+  const getFieldValidationMessage = (field: FieldName): string | undefined => {
+    const msgs = dict.applyPage.fieldErrors;
+    switch (field) {
+      case "amount":
+        return !Number.isFinite(amount) || amount < 2000 || amount > 1500000
+          ? msgs.amount
+          : undefined;
+      case "months":
+        return !Number.isFinite(months) || months < 12 || months > 300
+          ? msgs.months
+          : undefined;
+      case "firstName":
+        return firstName.trim().length < 2 ? msgs.firstName : undefined;
+      case "lastName":
+        return lastName.trim().length < 2 ? msgs.lastName : undefined;
+      case "email":
+        return !EMAIL_REGEX.test(email.trim()) ? msgs.email : undefined;
+      case "phone":
+        return !PHONE_REGEX.test(phone.trim()) ? msgs.phone : undefined;
+      case "monthlyIncome":
+        return !Number.isFinite(monthlyIncome) ||
+          monthlyIncome < 500 ||
+          monthlyIncome > 500000
+          ? msgs.monthlyIncome
+          : undefined;
+      case "consentPrivacy":
+        return !consentPrivacy ? msgs.consentPrivacy : undefined;
+      case "consentCreditNotice":
+        return !consentCreditNotice ? msgs.consentCreditNotice : undefined;
+    }
+  };
+
+  const clearFieldError = (field: FieldName) => {
+    setErrorMsg(null);
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  };
+
+  const handleFieldBlur = (field: FieldName) => {
+    const msg = getFieldValidationMessage(field);
+    setFieldErrors((prev) => {
+      if (!msg) {
+        if (!prev[field]) return prev;
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      }
+      return { ...prev, [field]: msg };
+    });
+  };
+
+  const focusFirstError = (errors: FieldErrors, order: FieldName[]) => {
+    const first = order.find((f) => Boolean(errors[f]));
+    if (first && typeof document !== "undefined") {
+      const el = document.getElementById(FIELD_ELEMENT_IDS[first]);
+      el?.focus();
+    }
+  };
 
   const handleLoanTypeChange = (nextType: LoanTypeId) => {
     const nextSpec = LOAN_PRODUCTS[nextType];
     setLoanType(nextType);
     setAmountInput(String(nextSpec.defaultAmount));
     setMonthsInput(String(nextSpec.defaultMonths));
-    setErrorMsg(null);
+    clearFieldError("amount");
+    clearFieldError("months");
   };
 
   const estimatedMonthly = useMemo(() => {
-    if (amount <= 0 || months <= 0) return 0;
-    return calculateMonthlyPayment(amount, spec.annualRatePercent, months);
-  }, [amount, spec.annualRatePercent, months]);
+    if (safeAmount <= 0 || safeMonths <= 0) return 0;
+    return calculateMonthlyPayment(
+      safeAmount,
+      spec.annualRatePercent,
+      safeMonths,
+    );
+  }, [safeAmount, spec.annualRatePercent, safeMonths]);
 
   const debtRatio = useMemo(() => {
-    if (monthlyIncome <= 0) return 0;
+    if (!Number.isFinite(monthlyIncome) || monthlyIncome <= 0) return 0;
     return Math.min(100, Math.round((estimatedMonthly / monthlyIncome) * 100));
   }, [monthlyIncome, estimatedMonthly]);
 
   const validateFirstStep = (): boolean => {
     setErrorMsg(null);
-    if (
-      amount < 2000 ||
-      amount > 1500000 ||
-      months < 12 ||
-      months > 300 ||
-      firstName.trim().length < 2 ||
-      lastName.trim().length < 2 ||
-      !EMAIL_REGEX.test(email.trim()) ||
-      !PHONE_REGEX.test(phone.trim()) ||
-      monthlyIncome < 500 ||
-      monthlyIncome > 500000
-    ) {
+    const nextErrors: FieldErrors = {};
+    for (const field of STEP_1_FIELDS) {
+      const msg = getFieldValidationMessage(field);
+      if (msg) nextErrors[field] = msg;
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
       setErrorMsg(dict.applyPage.errorValidation);
+      focusFirstError(nextErrors, STEP_1_FIELDS);
       return false;
     }
+
+    setFieldErrors({});
     return true;
   };
 
@@ -110,6 +232,7 @@ export function LoanApplicationForm({
   const handleReset = () => {
     setReferenceId(null);
     setStep(0);
+    setFieldErrors({});
     setErrorMsg(null);
     setConsentPrivacy(false);
     setConsentCreditNotice(false);
@@ -118,8 +241,16 @@ export function LoanApplicationForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!consentPrivacy || !consentCreditNotice) {
+    const consentErrors: FieldErrors = {};
+    const privacyMsg = getFieldValidationMessage("consentPrivacy");
+    const creditMsg = getFieldValidationMessage("consentCreditNotice");
+    if (privacyMsg) consentErrors.consentPrivacy = privacyMsg;
+    if (creditMsg) consentErrors.consentCreditNotice = creditMsg;
+
+    if (Object.keys(consentErrors).length > 0) {
+      setFieldErrors((prev) => ({ ...prev, ...consentErrors }));
       setErrorMsg(dict.applyPage.errorValidation);
+      focusFirstError(consentErrors, ["consentPrivacy", "consentCreditNotice"]);
       return;
     }
 
@@ -133,13 +264,13 @@ export function LoanApplicationForm({
         body: JSON.stringify({
           locale,
           loanType,
-          amount,
-          months,
+          amount: safeAmount,
+          months: safeMonths,
           firstName: firstName.trim(),
           lastName: lastName.trim(),
           email: email.trim(),
           phone: phone.trim(),
-          monthlyIncome,
+          monthlyIncome: Number.isFinite(monthlyIncome) ? monthlyIncome : 0,
           shortMessage: shortMessage.trim() || undefined,
           consentPrivacy,
           consentCreditNotice,
@@ -151,6 +282,7 @@ export function LoanApplicationForm({
         ok?: boolean;
         referenceId?: string;
         code?: string;
+        issues?: string[];
       };
 
       if (response.status === 429) {
@@ -160,6 +292,26 @@ export function LoanApplicationForm({
 
       if (response.status === 502 || response.status === 503) {
         setErrorMsg(dict.applyPage.errorDelivery);
+        return;
+      }
+
+      if (response.status === 400 && data.issues && data.issues.length > 0) {
+        const mapped: FieldErrors = {};
+        let hasStep1Issue = false;
+        for (const issue of data.issues) {
+          if (issue in dict.applyPage.fieldErrors) {
+            const key = issue as FieldName;
+            mapped[key] = dict.applyPage.fieldErrors[key];
+            if (STEP_1_FIELDS.includes(key)) {
+              hasStep1Issue = true;
+            }
+          }
+        }
+        if (Object.keys(mapped).length > 0) {
+          setFieldErrors(mapped);
+          if (hasStep1Issue) setStep(0);
+        }
+        setErrorMsg(dict.applyPage.errorValidation);
         return;
       }
 
@@ -175,6 +327,15 @@ export function LoanApplicationForm({
       setSubmitting(false);
     }
   };
+
+  const inputClass = (field: FieldName, mono = false) =>
+    `mt-2 w-full rounded-xl border px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none transition ${
+      mono ? "font-mono " : ""
+    }${
+      fieldErrors[field]
+        ? "border-red-500 bg-red-50/40 focus:border-red-600 focus:ring-2 focus:ring-red-500/20"
+        : "border-slate-300 bg-white focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10"
+    }`;
 
   if (referenceId) {
     return (
@@ -270,7 +431,7 @@ export function LoanApplicationForm({
                     onChange={(e) =>
                       handleLoanTypeChange(e.target.value as LoanTypeId)
                     }
-                    className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                    className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/10"
                   >
                     {(Object.keys(LOAN_PRODUCTS) as LoanTypeId[]).map((id) => (
                       <option key={id} value={id}>
@@ -295,10 +456,19 @@ export function LoanApplicationForm({
                     max={1500000}
                     step={500}
                     required
+                    aria-invalid={Boolean(fieldErrors.amount)}
+                    aria-describedby={
+                      fieldErrors.amount ? "err-amount" : undefined
+                    }
                     value={amountInput}
-                    onChange={(e) => setAmountInput(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                    onChange={(e) => {
+                      setAmountInput(e.target.value);
+                      clearFieldError("amount");
+                    }}
+                    onBlur={() => handleFieldBlur("amount")}
+                    className={inputClass("amount", true)}
                   />
+                  <FieldError id="err-amount" message={fieldErrors.amount} />
                 </div>
 
                 <div>
@@ -316,10 +486,19 @@ export function LoanApplicationForm({
                     max={300}
                     step={6}
                     required
+                    aria-invalid={Boolean(fieldErrors.months)}
+                    aria-describedby={
+                      fieldErrors.months ? "err-months" : undefined
+                    }
                     value={monthsInput}
-                    onChange={(e) => setMonthsInput(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                    onChange={(e) => {
+                      setMonthsInput(e.target.value);
+                      clearFieldError("months");
+                    }}
+                    onBlur={() => handleFieldBlur("months")}
+                    className={inputClass("months", true)}
                   />
+                  <FieldError id="err-months" message={fieldErrors.months} />
                 </div>
               </div>
 
@@ -337,9 +516,21 @@ export function LoanApplicationForm({
                     autoComplete="given-name"
                     required
                     maxLength={80}
+                    aria-invalid={Boolean(fieldErrors.firstName)}
+                    aria-describedby={
+                      fieldErrors.firstName ? "err-firstName" : undefined
+                    }
                     value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                    onChange={(e) => {
+                      setFirstName(e.target.value);
+                      clearFieldError("firstName");
+                    }}
+                    onBlur={() => handleFieldBlur("firstName")}
+                    className={inputClass("firstName")}
+                  />
+                  <FieldError
+                    id="err-firstName"
+                    message={fieldErrors.firstName}
                   />
                 </div>
 
@@ -356,9 +547,21 @@ export function LoanApplicationForm({
                     autoComplete="family-name"
                     required
                     maxLength={80}
+                    aria-invalid={Boolean(fieldErrors.lastName)}
+                    aria-describedby={
+                      fieldErrors.lastName ? "err-lastName" : undefined
+                    }
                     value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                    onChange={(e) => {
+                      setLastName(e.target.value);
+                      clearFieldError("lastName");
+                    }}
+                    onBlur={() => handleFieldBlur("lastName")}
+                    className={inputClass("lastName")}
+                  />
+                  <FieldError
+                    id="err-lastName"
+                    message={fieldErrors.lastName}
                   />
                 </div>
               </div>
@@ -377,10 +580,19 @@ export function LoanApplicationForm({
                     autoComplete="email"
                     required
                     maxLength={120}
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    aria-describedby={
+                      fieldErrors.email ? "err-email" : undefined
+                    }
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      clearFieldError("email");
+                    }}
+                    onBlur={() => handleFieldBlur("email")}
+                    className={inputClass("email")}
                   />
+                  <FieldError id="err-email" message={fieldErrors.email} />
                 </div>
 
                 <div>
@@ -397,10 +609,19 @@ export function LoanApplicationForm({
                     required
                     maxLength={30}
                     placeholder="+33 6 00 00 00 00"
+                    aria-invalid={Boolean(fieldErrors.phone)}
+                    aria-describedby={
+                      fieldErrors.phone ? "err-phone" : undefined
+                    }
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                    onChange={(e) => {
+                      setPhone(e.target.value);
+                      clearFieldError("phone");
+                    }}
+                    onBlur={() => handleFieldBlur("phone")}
+                    className={inputClass("phone")}
                   />
+                  <FieldError id="err-phone" message={fieldErrors.phone} />
                 </div>
 
                 <div>
@@ -417,9 +638,21 @@ export function LoanApplicationForm({
                     min={500}
                     max={500000}
                     required
+                    aria-invalid={Boolean(fieldErrors.monthlyIncome)}
+                    aria-describedby={
+                      fieldErrors.monthlyIncome ? "err-income" : undefined
+                    }
                     value={incomeInput}
-                    onChange={(e) => setIncomeInput(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                    onChange={(e) => {
+                      setIncomeInput(e.target.value);
+                      clearFieldError("monthlyIncome");
+                    }}
+                    onBlur={() => handleFieldBlur("monthlyIncome")}
+                    className={inputClass("monthlyIncome", true)}
+                  />
+                  <FieldError
+                    id="err-income"
+                    message={fieldErrors.monthlyIncome}
                   />
                 </div>
               </div>
@@ -438,7 +671,7 @@ export function LoanApplicationForm({
                   placeholder={dict.applyPage.fields.shortMessagePlaceholder}
                   value={shortMessage}
                   onChange={(e) => setShortMessage(e.target.value)}
-                  className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                  className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/10"
                 />
               </div>
             </div>
@@ -453,7 +686,7 @@ export function LoanApplicationForm({
                 <p className="mt-1 text-slate-600">{phone.trim()}</p>
                 <p className="mt-2 font-medium text-navy-800">
                   {dict.products[loanType].name} ·{" "}
-                  {formatCurrency(amount, locale)} · {months}{" "}
+                  {formatCurrency(safeAmount, locale)} · {safeMonths}{" "}
                   {dict.simulator.monthsUnit}
                 </p>
                 {shortMessage.trim().length > 0 && (
@@ -463,35 +696,68 @@ export function LoanApplicationForm({
                 )}
               </div>
 
-              <label className="flex items-start gap-3 text-sm text-slate-700">
-                <input
-                  type="checkbox"
-                  checked={consentPrivacy}
-                  onChange={(e) => setConsentPrivacy(e.target.checked)}
-                  className="mt-1 h-4 w-4 rounded border-slate-300 accent-navy-900"
+              <div>
+                <label className="flex items-start gap-3 text-sm text-slate-700">
+                  <input
+                    id="app-consentPrivacy"
+                    type="checkbox"
+                    checked={consentPrivacy}
+                    aria-invalid={Boolean(fieldErrors.consentPrivacy)}
+                    aria-describedby={
+                      fieldErrors.consentPrivacy
+                        ? "err-consentPrivacy"
+                        : undefined
+                    }
+                    onChange={(e) => {
+                      setConsentPrivacy(e.target.checked);
+                      clearFieldError("consentPrivacy");
+                    }}
+                    className="mt-1 h-4 w-4 rounded border-slate-300 accent-navy-900"
+                  />
+                  <span>{dict.applyPage.fields.consentPrivacy}</span>
+                </label>
+                <FieldError
+                  id="err-consentPrivacy"
+                  message={fieldErrors.consentPrivacy}
                 />
-                <span>{dict.applyPage.fields.consentPrivacy}</span>
-              </label>
+              </div>
 
-              <label className="flex items-start gap-3 text-sm text-slate-700">
-                <input
-                  type="checkbox"
-                  checked={consentCreditNotice}
-                  onChange={(e) => setConsentCreditNotice(e.target.checked)}
-                  className="mt-1 h-4 w-4 rounded border-slate-300 accent-navy-900"
+              <div>
+                <label className="flex items-start gap-3 text-sm text-slate-700">
+                  <input
+                    id="app-consentCreditNotice"
+                    type="checkbox"
+                    checked={consentCreditNotice}
+                    aria-invalid={Boolean(fieldErrors.consentCreditNotice)}
+                    aria-describedby={
+                      fieldErrors.consentCreditNotice
+                        ? "err-consentCreditNotice"
+                        : undefined
+                    }
+                    onChange={(e) => {
+                      setConsentCreditNotice(e.target.checked);
+                      clearFieldError("consentCreditNotice");
+                    }}
+                    className="mt-1 h-4 w-4 rounded border-slate-300 accent-navy-900"
+                  />
+                  <span>{dict.applyPage.fields.consentCreditNotice}</span>
+                </label>
+                <FieldError
+                  id="err-consentCreditNotice"
+                  message={fieldErrors.consentCreditNotice}
                 />
-                <span>{dict.applyPage.fields.consentCreditNotice}</span>
-              </label>
+              </div>
             </div>
           )}
 
           {errorMsg && (
-            <p
+            <div
               role="alert"
-              className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+              className="mt-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
             >
-              {errorMsg}
-            </p>
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <p>{errorMsg}</p>
+            </div>
           )}
 
           <div className="mt-8 flex items-center justify-between gap-4 border-t border-slate-100 pt-5">
@@ -554,7 +820,7 @@ export function LoanApplicationForm({
             <div className="flex justify-between border-b border-white/10 pb-3">
               <dt className="text-slate-300">{dict.simulator.amountLabel}</dt>
               <dd className="font-mono font-semibold tabular-nums">
-                {formatCurrency(amount, locale)}
+                {formatCurrency(safeAmount, locale)}
               </dd>
             </div>
             <div className="flex justify-between border-b border-white/10 pb-3">
@@ -562,7 +828,7 @@ export function LoanApplicationForm({
                 {dict.simulator.durationLabel}
               </dt>
               <dd className="font-mono font-semibold tabular-nums">
-                {months} {dict.simulator.monthsUnit}
+                {safeMonths} {dict.simulator.monthsUnit}
               </dd>
             </div>
             <div className="flex justify-between border-b border-white/10 pb-3">
