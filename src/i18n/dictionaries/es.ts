@@ -302,13 +302,13 @@ export const es: Dictionary = {
     errorDelivery:
       "El servicio de mensajería no está disponible temporalmente. Inténtelo de nuevo en unos instantes.",
     fieldErrors: {
-      amount: "Introduzca un importe entre 2.000 € y 1.500.000 €.",
-      months: "Indique un plazo entre 12 y 300 meses.",
+      amount: "Introduzca un importe válido superior a 0 €.",
+      months: "Indique un plazo válido (mínimo 1 mes).",
       firstName: "Introduzca su nombre (mínimo 2 caracteres).",
       lastName: "Introduzca sus apellidos (mínimo 2 caracteres).",
       email: "Introduzca un correo electrónico válido (ej. nombre@dominio.com).",
       phone: "Introduzca un teléfono válido (mínimo 6 dígitos).",
-      monthlyIncome: "Indique sus ingresos netos mensuales (mínimo 500 €).",
+      monthlyIncome: "Indique unos ingresos mensuales válidos (0 € o más).",
       consentPrivacy: "Debe aceptar la política de privacidad para continuar.",
       consentCreditNotice:
         "Debe confirmar que conoce el compromiso de reembolso.",

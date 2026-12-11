@@ -302,13 +302,13 @@ export const en: Dictionary = {
     errorDelivery:
       "Our messaging service is temporarily unavailable. Please try again in a few moments.",
     fieldErrors: {
-      amount: "Enter an amount between €2,000 and €1,500,000.",
-      months: "Enter a term between 12 and 300 months.",
+      amount: "Enter a valid amount greater than €0.",
+      months: "Enter a valid term (at least 1 month).",
       firstName: "Enter your first name (at least 2 characters).",
       lastName: "Enter your last name (at least 2 characters).",
       email: "Enter a valid email address (e.g. name@domain.com).",
       phone: "Enter a valid phone number (at least 6 digits).",
-      monthlyIncome: "Enter your net monthly income (minimum €500).",
+      monthlyIncome: "Enter a valid monthly income (€0 or more).",
       consentPrivacy: "Please accept the privacy policy to continue.",
       consentCreditNotice:
         "Please acknowledge the binding repayment notice.",

@@ -19,11 +19,11 @@ describe("Security validation & rate limiting", () => {
     );
   });
 
-  it("accepts a streamlined 2-step loan application payload", () => {
+  it("accepts a streamlined 2-step loan application payload with any positive amount", () => {
     const result = loanApplicationSchema.safeParse({
       locale: "da",
       loanType: "personal",
-      amount: 15000,
+      amount: 350,
       months: 48,
       firstName: "Claire",
       lastName: "Martin",

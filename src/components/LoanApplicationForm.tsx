@@ -91,6 +91,9 @@ export function LoanApplicationForm({
   const [amountInput, setAmountInput] = useState<string>(
     String(initialAmount ?? defaultSpec.defaultAmount),
   );
+  const [amountEdited, setAmountEdited] = useState<boolean>(
+    Boolean(initialAmount),
+  );
   const [monthsInput, setMonthsInput] = useState<string>(
     String(initialMonths ?? defaultSpec.defaultMonths),
   );
@@ -121,11 +124,11 @@ export function LoanApplicationForm({
     const msgs = dict.applyPage.fieldErrors;
     switch (field) {
       case "amount":
-        return !Number.isFinite(amount) || amount < 2000 || amount > 1500000
+        return !Number.isFinite(amount) || amount <= 0
           ? msgs.amount
           : undefined;
       case "months":
-        return !Number.isFinite(months) || months < 12 || months > 300
+        return !Number.isFinite(months) || months < 1 || months > 600
           ? msgs.months
           : undefined;
       case "firstName":
@@ -137,9 +140,7 @@ export function LoanApplicationForm({
       case "phone":
         return !PHONE_REGEX.test(phone.trim()) ? msgs.phone : undefined;
       case "monthlyIncome":
-        return !Number.isFinite(monthlyIncome) ||
-          monthlyIncome < 500 ||
-          monthlyIncome > 500000
+        return !Number.isFinite(monthlyIncome) || monthlyIncome < 0
           ? msgs.monthlyIncome
           : undefined;
       case "consentPrivacy":
@@ -184,20 +185,20 @@ export function LoanApplicationForm({
   const handleLoanTypeChange = (nextType: LoanTypeId) => {
     const nextSpec = LOAN_PRODUCTS[nextType];
     setLoanType(nextType);
-    setAmountInput(String(nextSpec.defaultAmount));
+    if (!amountEdited) {
+      setAmountInput(String(nextSpec.defaultAmount));
+      clearFieldError("amount");
+    }
     setMonthsInput(String(nextSpec.defaultMonths));
-    clearFieldError("amount");
     clearFieldError("months");
   };
 
+  const effectiveRate = Math.min(3.0, spec.annualRatePercent);
+
   const estimatedMonthly = useMemo(() => {
     if (safeAmount <= 0 || safeMonths <= 0) return 0;
-    return calculateMonthlyPayment(
-      safeAmount,
-      spec.annualRatePercent,
-      safeMonths,
-    );
-  }, [safeAmount, spec.annualRatePercent, safeMonths]);
+    return calculateMonthlyPayment(safeAmount, effectiveRate, safeMonths);
+  }, [safeAmount, effectiveRate, safeMonths]);
 
   const debtRatio = useMemo(() => {
     if (!Number.isFinite(monthlyIncome) || monthlyIncome <= 0) return 0;
@@ -451,10 +452,9 @@ export function LoanApplicationForm({
                   <input
                     id="app-amount"
                     type="number"
-                    inputMode="numeric"
-                    min={2000}
-                    max={1500000}
-                    step={500}
+                    inputMode="decimal"
+                    min={1}
+                    step="any"
                     required
                     aria-invalid={Boolean(fieldErrors.amount)}
                     aria-describedby={
@@ -463,6 +463,7 @@ export function LoanApplicationForm({
                     value={amountInput}
                     onChange={(e) => {
                       setAmountInput(e.target.value);
+                      setAmountEdited(true);
                       clearFieldError("amount");
                     }}
                     onBlur={() => handleFieldBlur("amount")}
@@ -482,9 +483,9 @@ export function LoanApplicationForm({
                     id="app-months"
                     type="number"
                     inputMode="numeric"
-                    min={12}
-                    max={300}
-                    step={6}
+                    min={1}
+                    max={600}
+                    step={1}
                     required
                     aria-invalid={Boolean(fieldErrors.months)}
                     aria-describedby={
@@ -635,8 +636,8 @@ export function LoanApplicationForm({
                     id="app-income"
                     type="number"
                     inputMode="numeric"
-                    min={500}
-                    max={500000}
+                    min={0}
+                    step="any"
                     required
                     aria-invalid={Boolean(fieldErrors.monthlyIncome)}
                     aria-describedby={

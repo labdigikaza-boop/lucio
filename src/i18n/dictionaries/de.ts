@@ -302,13 +302,13 @@ export const de: Dictionary = {
     errorDelivery:
       "Der Nachrichtenversand ist vorübergehend nicht verfügbar. Bitte versuchen Sie es in Kürze erneut.",
     fieldErrors: {
-      amount: "Geben Sie einen Betrag zwischen 2.000 € und 1.500.000 € ein.",
-      months: "Wählen Sie eine Laufzeit zwischen 12 und 300 Monaten.",
+      amount: "Geben Sie einen gültigen Betrag über 0 € ein.",
+      months: "Wählen Sie eine gültige Laufzeit (mindestens 1 Monat).",
       firstName: "Geben Sie Ihren Vornamen ein (mindestens 2 Zeichen).",
       lastName: "Geben Sie Ihren Nachnamen ein (mindestens 2 Zeichen).",
       email: "Geben Sie eine gültige E-Mail-Adresse ein (z. B. name@domain.de).",
       phone: "Geben Sie eine gültige Telefonnummer ein (mindestens 6 Ziffern).",
-      monthlyIncome: "Geben Sie Ihr monatliches Nettoeinkommen an (mindestens 500 €).",
+      monthlyIncome: "Geben Sie ein gültiges Monatseinkommen an (ab 0 €).",
       consentPrivacy: "Bitte stimmen Sie der Datenschutzerklärung zu.",
       consentCreditNotice:
         "Bitte bestätigen Sie den Hinweis zur Rückzahlungspflicht.",

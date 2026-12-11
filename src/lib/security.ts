@@ -28,8 +28,8 @@ export const loanApplicationSchema = z.object({
     "consolidation",
     "equipment",
   ]),
-  amount: z.coerce.number().min(2000).max(1500000),
-  months: z.coerce.number().int().min(12).max(300),
+  amount: z.coerce.number().finite().positive(),
+  months: z.coerce.number().int().min(1).max(600),
   purpose: z.string().trim().max(200).transform(sanitizeText).optional(),
   firstName: z.string().trim().min(2).max(80).transform(sanitizeText),
   lastName: z.string().trim().min(2).max(80).transform(sanitizeText),
@@ -45,7 +45,7 @@ export const loanApplicationSchema = z.object({
   employmentStatus: z
     .enum(["employed", "self_employed", "executive", "retired", "other"])
     .optional(),
-  monthlyIncome: z.coerce.number().min(500).max(500000),
+  monthlyIncome: z.coerce.number().finite().min(0),
   monthlyExpenses: z.coerce.number().min(0).max(500000).optional(),
   shortMessage: z.string().trim().max(500).transform(sanitizeText).optional(),
   consentPrivacy: z.literal(true),

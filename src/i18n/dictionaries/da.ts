@@ -302,13 +302,13 @@ export const da: Dictionary = {
     errorDelivery:
       "Beskedtjenesten er midlertidigt utilgængelig. Prøv venligst igen om et øjeblik.",
     fieldErrors: {
-      amount: "Angiv et beløb mellem 2.000 € og 1.500.000 €.",
-      months: "Angiv en løbetid mellem 12 og 300 måneder.",
+      amount: "Angiv et gyldigt beløb større end 0 €.",
+      months: "Angiv en gyldig løbetid (mindst 1 måned).",
       firstName: "Indtast dit fornavn (mindst 2 tegn).",
       lastName: "Indtast dit efternavn (mindst 2 tegn).",
       email: "Indtast en gyldig e-mailadresse (f.eks. navn@domæne.dk).",
       phone: "Indtast et gyldigt telefonnummer (mindst 6 cifre).",
-      monthlyIncome: "Angiv din netto månedsindkomst (mindst 500 €).",
+      monthlyIncome: "Angiv en gyldig månedsindkomst (0 € eller mere).",
       consentPrivacy: "Acceptér venligst privatlivspolitikken for at fortsætte.",
       consentCreditNotice:
         "Bekræft venligst, at du er bekendt med tilbagebetalingspligten.",

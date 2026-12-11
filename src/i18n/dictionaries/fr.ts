@@ -302,13 +302,13 @@ export const fr: Dictionary = {
     errorDelivery:
       "Le service de messagerie est momentanément indisponible. Merci de réessayer dans quelques instants.",
     fieldErrors: {
-      amount: "Saisissez un montant compris entre 2 000 € et 1 500 000 €.",
-      months: "Indiquez une durée comprise entre 12 et 300 mois.",
+      amount: "Saisissez un montant valide supérieur à 0 €.",
+      months: "Indiquez une durée valide (1 mois minimum).",
       firstName: "Entrez votre prénom (2 caractères minimum).",
       lastName: "Entrez votre nom (2 caractères minimum).",
       email: "Saisissez une adresse e-mail valide (ex. nom@domaine.com).",
       phone: "Saisissez un numéro de téléphone valide (6 chiffres minimum).",
-      monthlyIncome: "Indiquez vos revenus nets mensuels (500 € minimum).",
+      monthlyIncome: "Indiquez un revenu mensuel valide (0 € ou plus).",
       consentPrivacy: "Veuillez accepter la politique de confidentialité.",
       consentCreditNotice:
         "Veuillez confirmer avoir pris connaissance de l'engagement de remboursement.",

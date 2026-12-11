@@ -302,13 +302,13 @@ export const sv: Dictionary = {
     errorDelivery:
       "Meddelandetjänsten är tillfälligt otillgänglig. Försök igen om en liten stund.",
     fieldErrors: {
-      amount: "Ange ett belopp mellan 2 000 € och 1 500 000 €.",
-      months: "Ange en löptid mellan 12 och 300 månader.",
+      amount: "Ange ett giltigt belopp större än 0 €.",
+      months: "Ange en giltig löptid (minst 1 månad).",
       firstName: "Ange ditt förnamn (minst 2 tecken).",
       lastName: "Ange ditt efternamn (minst 2 tecken).",
       email: "Ange en giltig e-postadress (t.ex. namn@domän.se).",
       phone: "Ange ett giltigt telefonnummer (minst 6 siffror).",
-      monthlyIncome: "Ange din nettoinkomst per månad (minst 500 €).",
+      monthlyIncome: "Ange en giltig månadsinkomst (0 € eller mer).",
       consentPrivacy: "Godkänn integritetspolicyn för att fortsätta.",
       consentCreditNotice:
         "Bekräfta att du känner till återbetalningsskyldigheten.",

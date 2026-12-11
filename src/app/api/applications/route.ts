@@ -36,9 +36,10 @@ export async function POST(request: NextRequest) {
 
   const data = parsed.data;
   const spec = LOAN_PRODUCTS[data.loanType];
+  const annualRate = Math.min(3.0, spec.annualRatePercent);
   const estimatedMonthlyPayment = calculateMonthlyPayment(
     data.amount,
-    spec.annualRatePercent,
+    annualRate,
     data.months,
   );
 

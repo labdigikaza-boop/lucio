@@ -302,13 +302,13 @@ export const it: Dictionary = {
     errorDelivery:
       "Il servizio di invio è temporaneamente non disponibile. Riprovate tra qualche istante.",
     fieldErrors: {
-      amount: "Inserite un importo compreso tra 2.000 € e 1.500.000 €.",
-      months: "Indicate una durata compresa tra 12 e 300 mesi.",
+      amount: "Inserite un importo valido superiore a 0 €.",
+      months: "Indicate una durata valida (almeno 1 mese).",
       firstName: "Inserite il vostro nome (almeno 2 caratteri).",
       lastName: "Inserite il vostro cognome (almeno 2 caratteri).",
       email: "Inserite un indirizzo e-mail valido (es. nome@dominio.it).",
       phone: "Inserite un numero di telefono valido (almeno 6 cifre).",
-      monthlyIncome: "Indicate il reddito mensile netto (minimo 500 €).",
+      monthlyIncome: "Indicate un reddito mensile valido (da 0 €).",
       consentPrivacy: "Accettate l'informativa sulla privacy per continuare.",
       consentCreditNotice:
         "Confermate di aver preso visione dell'obbligo di rimborso.",

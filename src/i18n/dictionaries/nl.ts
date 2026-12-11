@@ -302,13 +302,13 @@ export const nl: Dictionary = {
     errorDelivery:
       "De verzendservice is tijdelijk niet beschikbaar. Probeer het over enkele ogenblikken opnieuw.",
     fieldErrors: {
-      amount: "Voer een bedrag in tussen € 2.000 en € 1.500.000.",
-      months: "Kies een looptijd tussen 12 en 300 maanden.",
+      amount: "Voer een geldig bedrag in groter dan € 0.",
+      months: "Kies een geldige looptijd (minimaal 1 maand).",
       firstName: "Vul uw voornaam in (minimaal 2 tekens).",
       lastName: "Vul uw achternaam in (minimaal 2 tekens).",
       email: "Voer een geldig e-mailadres in (bijv. naam@domein.nl).",
       phone: "Voer een geldig telefoonnummer in (minimaal 6 cijfers).",
-      monthlyIncome: "Geef uw netto maandinkomen op (minimaal € 500).",
+      monthlyIncome: "Geef een geldig maandinkomen op (€ 0 of meer).",
       consentPrivacy: "Ga akkoord met het privacybeleid om verder te gaan.",
       consentCreditNotice:
         "Bevestig dat u op de hoogte bent van de terugbetalingsplicht.",
